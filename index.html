@@ -1,0 +1,2111 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TARGEET // CLASSIFIED ZERO-DAY MAINFRAME</title>
+  <!-- Google Fonts for Cyber Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js for 3D Demon-Core Reactor & Orbiting Threat Nodes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       DARK-WEB CYBER-WEAPON THEME VARIABLES & OVERDRIVE STATES
+       ===================================================================== */
+    :root {
+      --bg-void: #020306;
+      --bg-panel: rgba(8, 11, 18, 0.85);
+      --primary: #ff003c;
+      --primary-glow: rgba(255, 0, 60, 0.65);
+      --secondary: #00f3ff;
+      --secondary-glow: rgba(0, 243, 255, 0.45);
+      --toxic: #00ff66;
+      --toxic-glow: rgba(0, 255, 102, 0.45);
+      --grid-line: rgba(255, 0, 60, 0.08);
+    }
+
+    /* DEFCON-1 RED-ALERT OVERDRIVE MODE */
+    body.red-alert-mode {
+      --primary: #ff0022;
+      --primary-glow: rgba(255, 0, 34, 0.9);
+      --secondary: #ff6a00;
+      --secondary-glow: rgba(255, 106, 0, 0.7);
+      --toxic: #ff003c;
+      --grid-line: rgba(255, 0, 34, 0.18);
+    }
+
+    /* TOXIC MATRIX MODE */
+    body.matrix-mode {
+      --primary: #00ff66;
+      --primary-glow: rgba(0, 255, 102, 0.75);
+      --secondary: #00f3ff;
+      --grid-line: rgba(0, 255, 102, 0.14);
+    }
+
+    /* ABYSSAL BLOOD-VOID ULTRA MODE */
+    body.abyss-mode {
+      --bg-void: #010103;
+      --bg-panel: rgba(5, 6, 12, 0.92);
+      --primary: #ff002b;
+      --primary-glow: rgba(255, 0, 43, 0.85);
+      --secondary: #b91c1c;
+      --secondary-glow: rgba(220, 38, 38, 0.55);
+      --toxic: #ff2a55;
+      --grid-line: rgba(255, 0, 43, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) var(--bg-void);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .font-cyber {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Background Canvases (Matrix Rain + Three.js 3D Reactor) */
+    #matrix-canvas, #three-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #matrix-canvas { z-index: 0; opacity: 0.42; }
+    #three-canvas { z-index: 1; opacity: 0.78; }
+
+    /* Tactical Laser Grid & CRT Scanlines */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: 2;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
+    }
+
+    .crt-scanlines {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.38) 50%);
+      background-size: 100% 4px;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .vignette-dark {
+      position: fixed;
+      inset: 0;
+      box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.96);
+      z-index: 59;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       CHROMATIC GLITCH TEXT
+       ===================================================================== */
+    .glitch-title {
+      position: relative;
+      color: #ffffff;
+      text-shadow: 0 0 16px var(--primary-glow);
+      letter-spacing: 0.08em;
+    }
+
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    .glitch-title::before {
+      left: 2px;
+      text-shadow: -2px 0 var(--primary);
+      clip-path: inset(12% 0 68% 0);
+      animation: glitch-1 2.4s infinite linear alternate-reverse;
+    }
+
+    .glitch-title::after {
+      left: -2px;
+      text-shadow: 2px 0 var(--secondary);
+      clip-path: inset(62% 0 12% 0);
+      animation: glitch-2 1.9s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-1 {
+      0% { clip-path: inset(10% 0 78% 0); transform: translate(-2px, 1px); }
+      25% { clip-path: inset(65% 0 12% 0); transform: translate(2px, -1px); }
+      50% { clip-path: inset(30% 0 48% 0); transform: translate(-2px, 2px); }
+      75% { clip-path: inset(82% 0 4% 0); transform: translate(3px, 0); }
+      100% { clip-path: inset(40% 0 32% 0); transform: translate(1px, 1px); }
+    }
+
+    @keyframes glitch-2 {
+      0% { clip-path: inset(76% 0 6% 0); transform: translate(2px, -1px); }
+      30% { clip-path: inset(8% 0 74% 0); transform: translate(-2px, 1px); }
+      60% { clip-path: inset(50% 0 24% 0); transform: translate(2px, -2px); }
+      100% { clip-path: inset(60% 0 18% 0); transform: translate(-2px, 2px); }
+    }
+
+    /* =====================================================================
+       MILITARY CYBER PANELS, HEX AVATAR & KEYPAD BUTTONS
+       ===================================================================== */
+    .cyber-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 0, 60, 0.35);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(255, 0, 60, 0.06);
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cyber-panel:hover {
+      border-color: var(--secondary);
+      box-shadow: 0 0 35px rgba(0, 243, 255, 0.14), inset 0 0 20px rgba(0, 243, 255, 0.06);
+    }
+
+    .corner-bracket::before,
+    .corner-bracket::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+
+    .corner-bracket::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--primary);
+      border-left: 2px solid var(--primary);
+    }
+
+    .corner-bracket::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--secondary);
+      border-right: 2px solid var(--secondary);
+    }
+
+    .hex-frame {
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 3px;
+      position: relative;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .hex-frame:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 22px var(--primary-glow));
+    }
+
+    .hex-inner {
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      background: #06080f;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar-scanner {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+      box-shadow: 0 0 14px var(--secondary);
+      animation: scan-vertical 2.6s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    @keyframes scan-vertical {
+      0%, 100% { top: 4%; opacity: 0.25; }
+      50% { top: 94%; opacity: 1; }
+    }
+
+    /* Screen Shake on Wrong Password / Intrusion */
+    @keyframes violent-shake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-10px, 6px) rotate(-1deg); }
+      30% { transform: translate(10px, -6px) rotate(1deg); }
+      45% { transform: translate(-8px, -4px) rotate(-0.5deg); }
+      60% { transform: translate(8px, 4px) rotate(0.5deg); }
+      75% { transform: translate(-5px, 2px) rotate(0deg); }
+    }
+    .shake-alarm {
+      animation: violent-shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Red Strobe Alarm Overlay */
+    @keyframes alarm-strobe {
+      0%, 100% { background-color: rgba(255, 0, 34, 0); }
+      50% { background-color: rgba(255, 0, 34, 0.28); }
+    }
+    .intruder-strobe {
+      animation: alarm-strobe 0.35s infinite;
+    }
+
+    /* Vault Unlock Blast Door Transition */
+    #security-vault-gate {
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s;
+    }
+    #security-vault-gate.vault-unlocked {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Keypad Key Styling */
+    .keypad-btn {
+      background: rgba(12, 16, 26, 0.9);
+      border: 1px solid rgba(255, 0, 60, 0.4);
+      box-shadow: inset 0 0 10px rgba(255, 0, 60, 0.1);
+      transition: all 0.12s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .keypad-btn:hover {
+      border-color: var(--secondary);
+      background: rgba(0, 243, 255, 0.14);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+      color: #ffffff;
+    }
+    .keypad-btn:active {
+      transform: scale(0.93);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, border-color 0.3s ease;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 9px;
+      height: 1.1em;
+      background-color: var(--toxic);
+      vertical-align: middle;
+      animation: blink 0.85s step-end infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    @keyframes pulse-threat {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 60, 0.8); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 0, 60, 0); }
+    }
+    .pulse-threat { animation: pulse-threat 1.8s infinite; }
+
+    .btn-cyber {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .btn-cyber::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transition: left 0.4s ease;
+    }
+    .btn-cyber:hover::before { left: 100%; }
+
+    /* Brutalist Clip Edge & Active Tactical Tab */
+    .cut-edge {
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    }
+    .module-tab-active {
+      background: linear-gradient(135deg, rgba(255, 0, 60, 0.28), rgba(0, 243, 255, 0.12)) !important;
+      border-color: var(--secondary) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 22px rgba(0, 243, 255, 0.25), inset 0 0 12px rgba(255, 0, 60, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased abyss-mode">
+
+  <!-- =====================================================================
+       0. EXTREME BIOMETRIC & KEYPAD SECURITY VAULT (PASSWORD GATE)
+       ===================================================================== -->
+  <div id="security-vault-gate" class="fixed inset-0 z-50 bg-[#020306]/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+    <div id="vault-box" class="w-full max-w-md cyber-panel corner-bracket rounded-2xl p-5 sm:p-7 border-rose-600/70 shadow-[0_0_60px_rgba(255,0,60,0.3)] my-auto">
+      
+      <!-- Vault Top Warning Header -->
+      <div class="flex items-center justify-between border-b border-rose-500/40 pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-600 pulse-threat"></span>
+          <span class="text-[11px] sm:text-xs font-cyber font-bold tracking-widest text-rose-500 uppercase">BLACK-ICE VAULT // LOCKED</span>
+        </div>
+        <span id="vault-attempts-badge" class="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-rose-950/80 border border-rose-500/50 text-rose-300">
+          ATTEMPTS: 3/3
+        </span>
+      </div>
+
+      <!-- Animated Biometric Reticle & Title -->
+      <div class="text-center space-y-1.5 mb-4">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-rose-950/40 border border-rose-500/60 shadow-[0_0_20px_rgba(255,0,60,0.4)] mb-1">
+          <svg class="w-7 h-7 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h2 class="font-cyber text-lg sm:text-xl font-black tracking-wider text-white uppercase">
+          CLEARANCE CODE REQUIRED
+        </h2>
+        <p id="vault-status-msg" class="text-[11px] sm:text-xs text-cyan-400 font-mono">
+          ENTER NUMERIC PIN OR PASSKEY TO BREACH MAINFRAME
+        </p>
+      </div>
+
+      <!-- PIN / Password Visual Display & Direct Keyboard Input -->
+      <div class="mb-4">
+        <div class="relative">
+          <input 
+            type="password" 
+            id="vault-password-input" 
+            autocomplete="off"
+            placeholder="••••"
+            class="w-full text-center font-cyber text-xl sm:text-2xl tracking-[0.45em] py-3 px-4 rounded-xl bg-black/90 border-2 border-rose-500/60 focus:border-cyan-400 text-emerald-400 placeholder-slate-700 focus:outline-none shadow-[inset_0_0_15px_rgba(255,0,60,0.25)]"
+          />
+          <button type="button" id="toggle-pass-visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-cyan-300 px-2 py-1 cursor-pointer" title="Show/Hide Passcode">
+            👁
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Cyberpunk Numeric Keypad (0-9, CLR, BREACH) -->
+      <div class="grid grid-cols-3 gap-2.5 mb-4 font-cyber">
+        <button type="button" data-key="1" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">1</button>
+        <button type="button" data-key="2" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">2</button>
+        <button type="button" data-key="3" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">3</button>
+        <button type="button" data-key="4" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">4</button>
+        <button type="button" data-key="5" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">5</button>
+        <button type="button" data-key="6" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">6</button>
+        <button type="button" data-key="7" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">7</button>
+        <button type="button" data-key="8" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">8</button>
+        <button type="button" data-key="9" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">9</button>
+        <button type="button" id="keypad-clear" class="keypad-btn py-3 rounded-xl text-xs sm:text-sm font-bold text-rose-400 border-rose-500/60 cursor-pointer">CLR</button>
+        <button type="button" data-key="0" class="keypad-btn py-3 rounded-xl text-base sm:text-lg font-bold text-cyan-300 cursor-pointer">0</button>
+        <button type="button" id="keypad-back" class="keypad-btn py-3 rounded-xl text-xs sm:text-sm font-bold text-amber-400 border-amber-500/50 cursor-pointer">⌫ DEL</button>
+      </div>
+
+      <!-- Submit / Breach Button -->
+      <button type="button" id="vault-unlock-btn" class="btn-cyber w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-700 via-rose-600 to-red-700 hover:from-rose-600 hover:to-cyan-600 text-white font-cyber text-xs sm:text-sm font-black tracking-[0.2em] uppercase border border-rose-400/60 shadow-[0_0_25px_rgba(255,0,60,0.5)] cursor-pointer">
+        [ DECRYPT &amp; BREACH SYSTEM ]
+      </button>
+
+      <!-- Small Configured Password Hint Below Vault Controls -->
+      <div class="mt-2.5 text-center">
+        <span id="vault-password-hint" class="text-[10px] font-mono tracking-widest text-slate-500">
+          HINT // PASSCODE: 017556
+        </span>
+      </div>
+
+      <!-- Intruder Trace Alert Banner (Hidden until wrong password) -->
+      <div id="intruder-alert-box" class="hidden mt-4 p-3 rounded-lg bg-rose-950/90 border border-rose-500 text-center space-y-1">
+        <div class="text-xs font-cyber font-black text-rose-400 tracking-widest animate-pulse">
+          ⚠ INTRUSION DETECTED // COUNTER-TRACE ACTIVE ⚠
+        </div>
+        <div id="intruder-trace-ip" class="text-[10px] font-mono text-amber-300">
+          LOGGING DEVICE FINGERPRINT &amp; GPS NODE...
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500">
+        <span>NODE: <strong class="text-slate-300">TARGEET-0X9</strong></span>
+        <span class="text-rose-400 font-bold">Developer By: TARGEET😎🎀💥</span>
+        <span>ENCRYPTION: <strong class="text-emerald-400">AES-256-GCM</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. TOP THREAT TELEMETRY & RED-ALERT HUD BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#020306]/90 backdrop-blur-md border-b border-rose-500/35 px-3 sm:px-5 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+      <!-- Threat Status -->
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600 pulse-threat"></span>
+        <span class="font-cyber font-bold text-rose-500 tracking-wider">DEFCON-1</span>
+        <span class="text-slate-500 hidden sm:inline">//</span>
+        <span class="text-rose-400 font-bold">Developer By: TARGEET</span>
+      </div>
+        <div id="intruder-trace-ip" class="text-[10px] font-mono text-amber-300">
+          LOGGING DEVICE FINGERPRINT &amp; GPS NODE...
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500">
+        <span>NODE: <strong class="text-slate-300">TARGEET-0X9</strong></span>
+        <span>ENCRYPTION: <strong class="text-emerald-400">AES-256-GCM</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. TOP THREAT TELEMETRY & RED-ALERT HUD BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#020306]/90 backdrop-blur-md border-b border-rose-500/35 px-3 sm:px-5 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+      <!-- Threat Status -->
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600 pulse-threat"></span>
+        <span class="font-cyber font-bold text-rose-500 tracking-wider">DEFCON-1</span>
+        <span class="text-slate-500 hidden sm:inline">//</span>
+        <span class="text-cyan-400 font-bold hidden sm:inline">ROOT_SHELL: ACTIVE</span>
+      </div>
+
+      <!-- Center: Overdrive Red-Alert Mode + Lock Vault -->
+      <div class="flex items-center gap-2">
+        <button id="red-alert-toggle-btn" class="btn-cyber px-2.5 py-1 rounded bg-rose-950/70 hover:bg-rose-600 border border-rose-500 text-rose-300 hover:text-white font-cyber text-[10px] sm:text-xs font-bold tracking-wider uppercase cursor-pointer">
+          ☢ OVERDRIVE: OFF
+        </button>
+        <button id="abyss-mode-btn" class="btn-cyber px-2.5 py-1 rounded bg-black hover:bg-rose-950 border border-rose-700/70 text-rose-400 text-[10px] sm:text-xs font-bold tracking-wider uppercase cursor-pointer" title="Toggle Abyssal Blood-Void">
+          ☠ ABYSS: ON
+        </button>
+        <button id="lock-vault-btn" class="btn-cyber px-2.5 py-1 rounded bg-slate-900 hover:bg-amber-600/30 border border-slate-700 hover:border-amber-400 text-amber-300 text-[10px] sm:text-xs font-bold uppercase cursor-pointer" title="Lock Mainframe">
+          🔒 LOCK
+        </button>
+      </div>
+
+      <!-- Right: Clock & SFX Toggle -->
+      <div class="flex items-center gap-2.5">
+        <span id="hud-clock" class="text-slate-300 font-mono hidden md:inline">00:00:00 UTC</span>
+        <button id="audio-toggle-btn" class="btn-cyber flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/60 hover:bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-bold cursor-pointer">
+          <span id="audio-icon">🔊</span>
+          <span id="audio-label">SFX: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN DARK-WEB DOSSIER CONTENT
+       ===================================================================== -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-8">
+
+    <!-- ===================================================================
+         2. HERO IDENTITY CORE & 3D REACTOR TELEMETRY
+         =================================================================== -->
+    <section class="cyber-panel corner-bracket rounded-2xl p-6 sm:p-9">
+      <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-11">
+        
+        <!-- Hexagon Bio-Scanner Avatar -->
+        <div class="relative shrink-0">
+          <div class="hex-frame w-44 h-48 sm:w-52 sm:h-56 shadow-[0_0_35px_rgba(255,0,60,0.4)]">
+            <div class="hex-inner">
+              <div class="avatar-scanner"></div>
+              <!-- Avatar Image ("your pic link") -->
+              <img 
+                id="profile-avatar" 
+                src="your pic link" 
+                alt="TARGEET Avatar"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; document.getElementById('avatar-fallback-svg').classList.remove('hidden');"
+              />
+              <!-- Menacing Cyber-Skull SVG Fallback -->
+              <div id="avatar-fallback-svg" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#070a12] to-[#1a0309] p-4">
+                <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-[0_0_15px_rgba(255,0,60,0.9)]">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="#ff003c" stroke-width="2" stroke-dasharray="8 4"/>
+                  <circle cx="60" cy="60" r="43" fill="none" stroke="#00f3ff" stroke-width="1" opacity="0.6"/>
+                  <path d="M60 20 C36 20 26 37 26 58 C26 75 37 87 45 93 L45 102 L75 102 L75 93 C83 87 94 75 94 58 C94 37 84 20 60 20 Z" fill="#090c14" stroke="#ff003c" stroke-width="2.5"/>
+                  <polygon points="39,53 55,58 42,64" fill="#ff003c"/>
+                  <polygon points="81,53 65,58 78,64" fill="#00f3ff"/>
+                  <line x1="49" y1="76" x2="71" y2="76" stroke="#ff003c" stroke-width="2"/>
+                  <line x1="51" y1="83" x2="69" y2="83" stroke="#00ff66" stroke-width="2"/>
+                </svg>
+                <span class="text-[10px] tracking-widest text-rose-400 font-bold mt-1">GHOST_REAPER_0X</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-950/80 border border-rose-500/50 text-rose-300 text-[11px] font-bold tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              BREACH VERIFIED // RING-0
+            </span>
+          </div>
+        </div>
+
+        <!-- Operative Identity & Live Memory Dump -->
+        <div class="flex-1 text-center lg:text-left space-y-4">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-bold tracking-widest text-rose-500 uppercase">
+            <span class="px-2.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/50">DARKNET DOSSIER // 0x666</span>
+            <span class="text-cyan-400">[CLEARANCE: UNRESTRICTED]</span>
+            <span class="text-emerald-400">Developer By: TARGEET😎🎀</span>
+          </div>
+
+          <h1 id="hero-handle" class="glitch-title font-cyber text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-wider" data-text="TARGEET">
+            TARGEET
+          </h1>
+
+          <div class="min-h-[28px] text-sm sm:text-lg font-bold text-cyan-300 tracking-wide">
+            <span class="text-rose-500 mr-1">&gt;_</span>
+            <span id="typed-role"></span><span class="cursor-blink ml-1"></span>
+          </div>
+
+          <p id="hero-bio" class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Operating in the deepest layers of Linux kernels, Android root architectures, and zero-day exploit labs. Architecting stealth CLI weapons, custom Zygisk modules, and untraceable dark-web payloads.
+          </p>
+
+          <!-- Live Threat Telemetry Strip -->
+          <div class="grid grid-cols-3 gap-3 pt-1 max-w-lg mx-auto lg:mx-0">
+            <div class="p-2.5 rounded-lg bg-black/75 border border-rose-500/30">
+              <div class="text-[10px] text-slate-400 uppercase">ZERO-DAYS</div>
+              <div class="text-base sm:text-lg font-cyber font-bold text-rose-500">137+</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-black/75 border border-cyan-500/30">
+              <div class="text-[10px] text-slate-400 uppercase">HEX STREAM</div>
+              <div id="live-hex-counter" class="text-sm sm:text-base font-mono font-bold text-cyan-400">0x9F4A1C</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-black/75 border border-emerald-500/30">
+              <div class="text-[10px] text-slate-400 uppercase">TRACE RISK</div>
+              <div class="text-base sm:text-lg font-cyber font-bold text-emerald-400">0.00%</div>
+            </div>
+          </div>
+
+          <!-- Visitor IP, Location & Bot Dispatch Live Status Box -->
+          <div id="visitor-telemetry-card" class="p-3 rounded-xl bg-black/85 border border-cyan-500/35 max-w-xl mx-auto lg:mx-0 text-left space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[10px] font-cyber font-bold tracking-widest text-cyan-400 uppercase">
+                📡 VISITOR TELEMETRY &amp; BOT UPLINK
+              </span>
+              <span id="bot-dispatch-status" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-300">
+                BOT DISPATCH: STANDBY
+              </span>
+            </div>
+            <div id="visitor-ip-loc-line" class="text-[11px] font-mono text-emerald-300">
+              IP: SCANNING... // LOC: AWAITING TELEMETRY
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+              <span id="visitor-meta-line">ISP: -- // TZ: --</span>
+              <button type="button" id="refresh-telemetry-btn" class="text-cyan-400 hover:text-white underline font-bold cursor-pointer">
+                [SCAN &amp; SEND NOW]
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. CYBERPUNK AUDIO DECK (SONG PLAYER + LOCAL MP3 + VISUALIZER)
+         =================================================================== -->
+    <section class="cyber-panel corner-bracket rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 w-full md:w-auto">
+          <button id="deck-play-btn" class="w-12 h-12 rounded-xl bg-rose-600/20 hover:bg-rose-600 border border-rose-500 text-rose-400 hover:text-white flex items-center justify-center text-lg font-bold shadow-[0_0_18px_rgba(255,0,60,0.4)] transition cursor-pointer shrink-0">
+            <span id="deck-play-icon">▶</span>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/40">AUDIO PAYLOAD</span>
+              <span id="deck-status" class="text-[11px] font-bold text-emerald-400">READY</span>
+            </div>
+            <div id="deck-track-name" class="text-xs sm:text-sm font-bold text-white truncate mt-1">
+              add your song
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Equalizer Bars -->
+        <div id="deck-visualizer" class="flex items-end justify-center gap-1 h-8 px-4 py-1 rounded-lg bg-black/70 border border-slate-800 w-full md:w-52">
+          <span class="w-1.5 h-2 bg-rose-500 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-4 bg-cyan-400 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-3 bg-emerald-400 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-6 bg-rose-500 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-2 bg-cyan-400 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-5 bg-rose-500 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-3 bg-emerald-400 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-6 bg-cyan-400 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-2 bg-rose-500 rounded-t transition-all duration-100"></span>
+          <span class="w-1.5 h-4 bg-emerald-400 rounded-t transition-all duration-100"></span>
+        </div>
+
+        <!-- Volume & Load Local MP3 Controls -->
+        <div class="flex items-center justify-between md:justify-end gap-3 w-full md:w-auto">
+          <div class="flex items-center gap-2">
+            <button id="deck-mute-btn" class="text-sm text-slate-300 hover:text-cyan-400 cursor-pointer" title="Mute/Unmute">
+              <span id="deck-mute-icon">🔊</span>
+            </button>
+            <input id="deck-volume" type="range" min="0" max="1" step="0.05" value="0.85" class="w-20 accent-rose-500 cursor-pointer" />
+          </div>
+          <button id="load-local-mp3-btn" class="btn-cyber px-3 py-2 rounded-lg bg-cyan-950/70 hover:bg-cyan-500 text-cyan-300 hover:text-black border border-cyan-500/60 text-[11px] font-bold tracking-wider uppercase cursor-pointer">
+            [ LOAD LOCAL MP3 ]
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. ENCRYPTED COMMS / SOCIAL MEDIA UPLINKS (টেলিগ্রাম, ফেসবুক, WhatsApp, ইনস্টাগ্রাম)
+         =================================================================== -->
+    <section class="cyber-panel corner-bracket rounded-2xl p-6 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-cyber text-lg sm:text-xl font-extrabold text-white tracking-wider">
+            <span class="text-rose-500">//</span> ENCRYPTED SOCIAL UPLINKS
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Direct dark-channel communication nodes.</p>
+        </div>
+
+        <button id="copy-pgp-btn" class="btn-cyber px-4 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-black border border-emerald-500/60 text-xs font-bold tracking-wider uppercase cursor-pointer">
+          COPY PGP / HANDLE
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1. টেলিগ্রাম -->
+        <a id="t.me/TARGEET404" href="টেলিগ্রাম" target="_blank" rel="noopener noreferrer" data-label="টেলিগ্রাম" class="social-uplink-card btn-cyber flex items-center justify-between p-4 rounded-xl bg-[#070a12] hover:bg-cyan-950/40 border border-slate-700 hover:border-cyan-400 hover:shadow-[0_0_22px_rgba(0,243,255,0.35)] transition group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-white group-hover:text-cyan-300">টেলিগ্রাম</div>
+              <div class="text-[10px] text-slate-400">TELEGRAM // NODE-01</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 group-hover:text-cyan-300 font-bold">↗</span>
+        </a>
+
+        <!-- 2. ফেসবুক -->
+        <a id="https://www.facebook.com/TARGEET.Xylon" href="ফেসবুক" target="_blank" rel="noopener noreferrer" data-label="ফেসবুক" class="social-uplink-card btn-cyber flex items-center justify-between p-4 rounded-xl bg-[#070a12] hover:bg-blue-950/40 border border-slate-700 hover:border-blue-500 hover:shadow-[0_0_22px_rgba(59,130,246,0.35)] transition group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/15 border border-blue-500/40 flex items-center justify-center text-blue-400 group-hover:scale-110 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-white group-hover:text-blue-400">ফেসবুক</div>
+              <div class="text-[10px] text-slate-400">FACEBOOK // NODE-02</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 group-hover:text-blue-400 font-bold">↗</span>
+        </a>
+
+        <!-- 3. WhatsApp -->
+        <a id="@Xylon4004" href="WhatsApp" target="_blank" rel="noopener noreferrer" data-label="WhatsApp" class="social-uplink-card btn-cyber flex items-center justify-between p-4 rounded-xl bg-[#070a12] hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-400 hover:shadow-[0_0_22px_rgba(0,255,102,0.35)] transition group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-white group-hover:text-emerald-400">WhatsApp</div>
+              <div class="text-[10px] text-slate-400">DIRECT // NODE-03</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 group-hover:text-emerald-400 font-bold">↗</span>
+        </a>
+
+        <!-- 4. ইনস্টাগ্রাম -->
+        <a id="https://www.instagram.com/xylon_404?cnvx=eGdvbHo2Yzc4c3J1" href="ইনস্টাগ্রাম" target="_blank" rel="noopener noreferrer" data-label="ইনস্টাগ্রাম" class="social-uplink-card btn-cyber flex items-center justify-between p-4 rounded-xl bg-[#070a12] hover:bg-rose-950/40 border border-slate-700 hover:border-rose-500 hover:shadow-[0_0_22px_rgba(255,0,60,0.35)] transition group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-rose-400 group-hover:scale-110 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-white group-hover:text-rose-400">ইনস্টাগ্রাম</div>
+              <div class="text-[10px] text-slate-400">INSTAGRAM // NODE-04</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 group-hover:text-rose-400 font-bold">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. INTERACTIVE ROOT TERMINAL (SHELL)
+         =================================================================== -->
+    <section class="cyber-panel corner-bracket rounded-2xl overflow-hidden">
+      <div class="bg-[#070a11] border-b border-rose-500/35 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-600"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+          <span class="ml-2 text-xs font-bold text-slate-300">root@targeet-zero-day:~# zsh</span>
+        </div>
+        <span class="text-[10px] text-cyan-400 uppercase tracking-widest">SHELL ACTIVE // TYPE 'help'</span>
+      </div>
+
+      <!-- Quick Command Chips -->
+      <div class="bg-[#04060a] border-b border-slate-800/80 px-4 py-2.5 flex flex-wrap items-center gap-2">
+        <button data-cmd="help" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-rose-600/30 border border-slate-700 hover:border-rose-500 text-xs text-cyan-300 cursor-pointer">help</button>
+        <button data-cmd="whoami" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-rose-600/30 border border-slate-700 hover:border-rose-500 text-xs text-emerald-400 cursor-pointer">whoami</button>
+        <button data-cmd="socials" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-cyan-600/30 border border-slate-700 hover:border-cyan-500 text-xs text-cyan-300 cursor-pointer">socials</button>
+        <button data-cmd="termux" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-600/30 border border-emerald-500/50 text-xs text-emerald-300 font-bold cursor-pointer">termux</button>
+        <button data-cmd="proxy" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-cyan-600/30 border border-slate-700 hover:border-cyan-500 text-xs text-cyan-300 cursor-pointer">proxy</button>
+        <button data-cmd="telemetry" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-600/30 border border-emerald-500/50 text-xs text-emerald-300 font-bold cursor-pointer">telemetry</button>
+        <button data-cmd="bot" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-cyan-600/30 border border-cyan-500/50 text-xs text-cyan-300 font-bold cursor-pointer">bot</button>
+        <button data-cmd="hack" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-rose-600/40 border border-rose-500/50 text-xs text-rose-400 font-bold cursor-pointer">hack</button>
+        <button data-cmd="overdrive" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-rose-600/40 border border-rose-500/50 text-xs text-amber-300 cursor-pointer">overdrive</button>
+        <button data-cmd="matrix" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-600/30 border border-slate-700 hover:border-emerald-500 text-xs text-emerald-300 cursor-pointer">matrix</button>
+        <button data-cmd="play" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-cyan-600/30 border border-slate-700 text-xs text-cyan-300 cursor-pointer">play</button>
+        <button data-cmd="lock" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-amber-600/30 border border-slate-700 text-xs text-amber-300 cursor-pointer">lock</button>
+        <button data-cmd="clear" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs text-slate-400 cursor-pointer">clear</button>
+      </div>
+
+      <div id="terminal-output" class="p-4 sm:p-5 h-64 sm:h-72 overflow-y-auto font-mono text-xs sm:text-sm space-y-2 bg-black/75">
+        <div class="text-emerald-400">[ACCESS GRANTED] Black-ICE security perimeter bypassed.</div>
+        <div class="text-slate-400">Type <span class="text-cyan-400 font-bold">help</span> or <span class="text-rose-400 font-bold">hack</span> to launch dark-web simulations.</div>
+      </div>
+
+      <form id="terminal-form" class="bg-[#05070d] border-t border-rose-500/35 px-4 py-3 flex items-center gap-2">
+        <span class="text-rose-500 font-bold text-xs sm:text-sm shrink-0">root@targeet:~#</span>
+        <input 
+          type="text" 
+          id="terminal-input" 
+          autocomplete="off" 
+          spellcheck="false"
+          placeholder="Enter directive (help, hack, overdrive, socials, lock)..."
+          class="w-full bg-transparent text-emerald-400 placeholder-slate-600 text-xs sm:text-sm focus:outline-none font-mono"
+        />
+        <button type="submit" class="px-3 py-1 rounded bg-rose-600/25 hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/60 text-xs font-bold uppercase cursor-pointer">
+          EXEC
+        </button>
+      </form>
+    </section>
+
+    <!-- ===================================================================
+         6. TACTICAL CYBER MODULES (TERMUX, LUNEX, EXPLOIT LAB, STEALTH PROXY)
+         =================================================================== -->
+    <section id="tactical-modules-section" class="cyber-panel corner-bracket rounded-2xl p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-rose-500/30 pb-4">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.25em] text-rose-500 uppercase">OFFENSIVE WORKBENCH // LIVE MODULES</div>
+          <h2 class="font-cyber text-lg sm:text-2xl font-black text-white tracking-wider mt-0.5">
+            <span class="text-cyan-400">[</span> TERMUX &bull; LUNEX &bull; ZERO-DAY LAB <span class="text-cyan-400">]</span>
+          </h2>
+        </div>
+
+        <!-- Module Switcher Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-module="termux" class="module-tab-btn module-tab-active btn-cyber cut-edge px-3 py-2 bg-[#070a12] border border-slate-700 text-xs font-cyber font-bold text-emerald-300 cursor-pointer">
+            ⚡ TERMUX
+          </button>
+          <button type="button" data-module="lunex" class="module-tab-btn btn-cyber cut-edge px-3 py-2 bg-[#070a12] border border-slate-700 text-xs font-cyber font-bold text-rose-300 cursor-pointer">
+            ☠ LUNEX OS
+          </button>
+          <button type="button" data-module="exploit" class="module-tab-btn btn-cyber cut-edge px-3 py-2 bg-[#070a12] border border-slate-700 text-xs font-cyber font-bold text-amber-300 cursor-pointer">
+            💣 EXPLOIT LAB
+          </button>
+          <button type="button" data-module="proxy" class="module-tab-btn btn-cyber cut-edge px-3 py-2 bg-[#070a12] border border-slate-700 text-xs font-cyber font-bold text-cyan-300 cursor-pointer">
+            🕸 STEALTH PROXY
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 1: TERMUX ARSENAL -->
+      <div id="module-termux" class="tactical-module-panel space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 p-4 rounded-xl bg-black/80 border border-emerald-500/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-cyber font-bold text-emerald-400">TERMUX ROOT &amp; BOOTSTRAP ARSENAL</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">AARCH64 // ANDROID</span>
+            </div>
+            <p class="text-xs text-slate-400">One-click offensive Termux setup, custom PS1 blood-shell banner, and automated recon stack.</p>
+
+            <div class="space-y-2 text-xs font-mono">
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#05080f] border border-slate-800">
+                <code class="text-emerald-300 truncate">pkg update -y &amp;&amp; pkg install -y root-repo tsu nmap python git curl tor</code>
+                <button type="button" data-copy="pkg update -y && pkg install -y root-repo tsu nmap python git curl tor" class="copy-cmd-btn shrink-0 px-2.5 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black border border-emerald-500/50 text-[10px] font-bold cursor-pointer">COPY</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#05080f] border border-slate-800">
+                <code class="text-cyan-300 truncate">echo 'PS1="\[\e[1;31m\]☠ TARGEET@TERMUX\[\e[0m\]:\[\e[1;36m\]\w\[\e[1;31m\]# \[\e[0m\]"' &gt;&gt; ~/.bashrc</code>
+                <button type="button" data-copy="echo 'PS1=&quot;\[\e[1;31m\]☠ TARGEET@TERMUX\[\e[0m\]:\[\e[1;36m\]\w\[\e[1;31m\]# \[\e[0m\]&quot;' >> ~/.bashrc" class="copy-cmd-btn shrink-0 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-black border border-cyan-500/50 text-[10px] font-bold cursor-pointer">COPY</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#05080f] border border-slate-800">
+                <code class="text-rose-300 truncate">tsu -c "setenforce 0 &amp;&amp; dmesg -w | grep -iE 'avc|selinux|zygisk'"</code>
+                <button type="button" data-copy="tsu -c &quot;setenforce 0 && dmesg -w | grep -iE 'avc|selinux|zygisk'&quot;" class="copy-cmd-btn shrink-0 px-2.5 py-1 rounded bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-black border border-rose-500/50 text-[10px] font-bold cursor-pointer">COPY</button>
+              </div>
+            </div>
+
+            <button type="button" id="run-termux-sim-btn" class="btn-cyber px-4 py-2 rounded-lg bg-emerald-600/25 hover:bg-emerald-500 text-emerald-300 hover:text-black border border-emerald-400 text-xs font-cyber font-bold uppercase cursor-pointer">
+              ▶ EXECUTE TERMUX SCRIPT
+            </button>
+          </div>
+
+          <div class="lg:col-span-5 p-4 rounded-xl bg-[#030508] border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest mb-2">TERMUX STDOUT // LIVE BUFFER</div>
+              <pre id="termux-sim-output" class="text-[11px] font-mono text-emerald-300/90 whitespace-pre-wrap leading-relaxed">[termux@targeet ~]$ id
+uid=2000(u0_a291) gid=2000(u0_a291) groups=2000,3003(inet),9997(everybody)
+[termux@targeet ~]$ tsu -v
+2.6.0-targeet (root-su-daemon ready)
+[READY] Awaiting script injection...</pre>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-800/80 flex justify-between text-[10px] text-slate-500">
+              <span>PREFIX: /data/data/com.termux/files/usr</span>
+              <span class="text-emerald-400">TSU: ARMED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 2: LUNEX / LINUX KERNEL & NET-LAB -->
+      <div id="module-lunex" class="tactical-module-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 p-4 rounded-xl bg-black/80 border border-rose-500/45 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-cyber font-bold text-rose-400">LUNEX // CUSTOM LINUX KERNEL &amp; PACKET LAB</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/40">KERNEL 6.12-LUNEX-RT</span>
+            </div>
+            <p class="text-xs text-slate-400">High-stealth Lunex Linux interface control, monitor-mode Wi-Fi sweep, and kernel module inspection.</p>
+
+            <div class="space-y-2 text-xs font-mono">
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#05080f] border border-slate-800">
+                <code class="text-rose-300 truncate">ip link set wlan0 down &amp;&amp; iw dev wlan0 set type monitor &amp;&amp; ip link set wlan0 up</code>
+                <button type="button" data-copy="ip link set wlan0 down && iw dev wlan0 set type monitor && ip link set wlan0 up" class="copy-cmd-btn shrink-0 px-2.5 py-1 rounded bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-black border border-rose-500/50 text-[10px] font-bold cursor-pointer">COPY</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#05080f] border border-slate-800">
+                <code class="text-cyan-300 truncate">lsmod | grep -E "lunex|nf_conntrack|wireguard" &amp;&amp; uname -rspo</code>
+                <button type="button" data-copy="lsmod | grep -E &quot;lunex|nf_conntrack|wireguard&quot; && uname -rspo" class="copy-cmd-btn shrink-0 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-black border border-cyan-500/50 text-[10px] font-bold cursor-pointer">COPY</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#05080f] border border-slate-800">
+                <code class="text-amber-300 truncate">sysctl -w net.ipv4.ip_forward=1 &amp;&amp; iptables -t nat -A POSTROUTING -j MASQUERADE</code>
+                <button type="button" data-copy="sysctl -w net.ipv4.ip_forward=1 && iptables -t nat -A POSTROUTING -j MASQUERADE" class="copy-cmd-btn shrink-0 px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-500/50 text-[10px] font-bold cursor-pointer">COPY</button>
+              </div>
+            </div>
+
+            <button type="button" id="run-lunex-scan-btn" class="btn-cyber px-4 py-2 rounded-lg bg-rose-600/25 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500 text-xs font-cyber font-bold uppercase cursor-pointer">
+              ☠ RUN LUNEX PACKET &amp; KERNEL SWEEP
+            </button>
+          </div>
+
+          <div class="lg:col-span-5 p-4 rounded-xl bg-[#030508] border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] font-bold text-rose-400 uppercase tracking-widest mb-2">LUNEX TELEMETRY // RING-0</div>
+              <pre id="lunex-sim-output" class="text-[11px] font-mono text-rose-200/90 whitespace-pre-wrap leading-relaxed">OS: Lunex Rolling x86_64/ARM64
+IFACE: wlan0 [MONITOR] | tun0 [WG-STEALTH]
+PKT_RATE: 14,820 pkt/s // DROPS: 0.00%
+STATUS: KERNEL HOOKS VERIFIED</pre>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-800/80 flex justify-between text-[10px] text-slate-500">
+              <span>SYSCTL: HARDENED</span>
+              <span class="text-rose-400">LUNEX: ONLINE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 3: ZERO-DAY EXPLOIT & PAYLOAD LAB -->
+      <div id="module-exploit" class="tactical-module-panel hidden space-y-4">
+        <div class="p-4 rounded-xl bg-black/80 border border-amber-500/45 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-cyber font-bold text-amber-400">ZERO-DAY SHELLCODE &amp; PAYLOAD SYNTHESIZER (SIMULATION)</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/40">LAB SANDBOX ONLY</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1 uppercase">TARGET ARCHITECTURE</label>
+              <select id="payload-arch" class="w-full p-2.5 rounded-lg bg-[#05080f] border border-slate-700 text-cyan-300 font-mono focus:border-amber-400 focus:outline-none">
+                <option value="arm64-android">ARM64 // Android Zygisk</option>
+                <option value="x86_64-lunex">x86_64 // Lunex ELF</option>
+                <option value="riscv64-iot">RISC-V // Embedded Core</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1 uppercase">EVASION PROFILE</label>
+              <select id="payload-evasion" class="w-full p-2.5 rounded-lg bg-[#05080f] border border-slate-700 text-rose-300 font-mono focus:border-amber-400 focus:outline-none">
+                <option value="XOR-POLY-9">XOR Polymorphic (x9)</option>
+                <option value="PHANTOM-NOP">Phantom Sled + Heap Spray</option>
+                <option value="GHOST-SYSCALL">Direct Syscall Stub</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="button" id="generate-payload-btn" class="btn-cyber w-full py-2.5 px-4 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-400 font-cyber font-bold text-xs uppercase cursor-pointer">
+                💣 SYNTHESIZE PAYLOAD
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[#030508] border border-slate-800 flex items-start justify-between gap-3">
+            <pre id="payload-hex-output" class="text-[11px] font-mono text-amber-300 overflow-x-auto flex-1">/* Click SYNTHESIZE PAYLOAD to generate a simulated encoded stub for TARGEET lab */
+uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pre>
+            <button type="button" id="copy-payload-btn" class="shrink-0 px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-500/50 text-[10px] font-bold cursor-pointer">COPY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 4: STEALTH PROXY & SENSOR MATRIX -->
+      <div id="module-proxy" class="tactical-module-panel hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-black/80 border border-cyan-500/40 space-y-2">
+            <div class="text-[10px] text-cyan-400 font-bold uppercase">ONION / SOCKS5 CHAIN</div>
+            <div class="font-mono text-white font-bold">TOR &rarr; WG-TOKYO &rarr; CH-EXIT</div>
+            <p class="text-[11px] text-slate-400">Multi-hop encrypted relay with automatic DNS-over-TLS and MAC rotation every 180s.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-black/80 border border-rose-500/40 space-y-2">
+            <div class="text-[10px] text-rose-400 font-bold uppercase">ANTI-FORENSIC GUARD</div>
+            <div id="sensor-telemetry-readout" class="font-mono text-emerald-400 font-bold">RAM SCRUB: ARMED // SWAP: OFF</div>
+            <p class="text-[11px] text-slate-400">Volatile memory lock active. Zero persistent disk telemetry written on session exit.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-black/80 border border-emerald-500/40 flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-[10px] text-emerald-400 font-bold uppercase">HOP ROTATION</div>
+              <div id="proxy-hop-id" class="font-mono text-cyan-300 font-bold mt-1">HOP #07 // 10.66.0.14</div>
+            </div>
+            <button type="button" id="rotate-proxy-btn" class="btn-cyber py-2 px-3 rounded-lg bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-black border border-cyan-400 font-cyber font-bold text-[11px] uppercase cursor-pointer">
+              ↻ ROTATE STEALTH HOP
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Tilt Arsenal Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
+        <div class="cyber-panel tilt-card rounded-2xl p-5 group">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-rose-500/15 text-rose-400 border border-rose-500/40">01 // EXPLOIT &amp; KERNEL LAB</span>
+            <span class="text-rose-500 font-cyber text-xs font-bold">RING-0</span>
+          </div>
+          <h3 class="font-cyber text-base font-bold text-white mb-1.5 group-hover:text-cyan-300 transition">Android Root, Termux &amp; Zygisk Injection</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Custom kernel compilation, Magisk/Zygisk stealth modules, Termux root automation, and low-level binary patching.
+          </p>
+        </div>
+
+        <div class="cyber-panel tilt-card rounded-2xl p-5 group">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/40">02 // LUNEX &amp; OFFENSIVE CLI</span>
+            <span class="text-cyan-400 font-cyber text-xs font-bold">0xFF</span>
+          </div>
+          <h3 class="font-cyber text-base font-bold text-white mb-1.5 group-hover:text-rose-400 transition">Lunex Linux, Packet Recon &amp; Payloads</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Hardened Lunex Linux environments, monitor-mode network diagnostics, multi-hop stealth routing, and custom CLI tools.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. SELF-DESTRUCT / WIPE TRACE FOOTER BAR
+         =================================================================== -->
+    <footer class="cyber-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-rose-600/40">
+      <div class="text-center sm:text-left">
+        <div class="text-xs font-cyber font-bold text-white">TARGEET // ZERO-DAY BIO ARCHITECTURE</div>
+        <div class="text-[11px] text-rose-400 font-bold">Developer By: TARGEET // ENCRYPTED SESSION</div>
+      </div>
+
+      <button id="self-destruct-btn" class="btn-cyber px-5 py-2.5 rounded-xl bg-rose-950/90 hover:bg-rose-600 border border-rose-500 text-rose-400 hover:text-white font-cyber text-xs font-black tracking-widest uppercase shadow-[0_0_20px_rgba(255,0,60,0.4)] cursor-pointer">
+        ☣ SELF-DESTRUCT // WIPE TRACE
+      </button>
+    </footer>
+  </main>
+
+  <!-- Hidden Audio & Local File Elements -->
+  <audio id="bg-music" loop preload="none"></audio>
+  <input type="file" id="local-mp3-input" accept="audio/*" class="hidden" />
+
+  <!-- Cyber Toast Notification -->
+  <div id="cyber-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="cyber-panel rounded-xl px-4 py-3 border-emerald-500 bg-[#040907] flex items-center gap-3 shadow-2xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+      <span id="toast-msg" class="text-xs font-bold text-emerald-300 tracking-wider">SYSTEM READY</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT ENGINE: PASSWORD VAULT, 3D REACTOR, AUDIO DECK & SHELL
+       ===================================================================== -->
+  <script>
+    // =========================================================================
+    // === EASY CUSTOMIZATION CONFIG (পাসওয়ার্ড, ছবি, গান, লিংক ও বট সেটিংস) ===
+    // =========================================================================
+    const USER_CONFIG = {
+      password: "1337",           // সংখ্যা বা টেক্সট পাসওয়ার্ড দিন (নিচে ছোট্ট করে হিন্ট দেখাবে)
+      developerCredit: "Developer By: TARGEET",
+      handle: "TARGEET",
+      avatarUrl: "your pic link", // এখানে আপনার ছবির ডিরেক্ট লিংক দিন
+      songUrl: "add your song",   // এখানে আপনার গানের ডিরেক্ট MP3 লিংক দিন
+      bioText: "Operating in the deepest layers of Linux kernels, Android root architectures, and zero-day exploit labs. Architecting stealth CLI weapons, custom Zygisk modules, and untraceable dark-web payloads.",
+      pgpKeyToCopy: "HANDLE: TARGEET // Developer By: TARGEET // PGP: 0x9F8A-77C2-ZERO-DAY-ROOT",
+      roles: [
+        "ZERO-DAY EXPLOIT ARCHITECT",
+        "ANDROID KERNEL & ROOT MODDER",
+        "DARK-WEB SECURITY RESEARCHER",
+        "LINUX & PYTHON AUTOMATION DEV"
+      ],
+      socials: {
+        telegram: "টেলিগ্রাম",   // আপনার টেলিগ্রাম লিংক দিন (যেমন: https://t.me/username)
+        facebook: "ফেসবুক",     // আপনার ফেসবুক লিংক দিন (যেমন: https://facebook.com/username)
+        whatsapp: "WhatsApp",   // আপনার WhatsApp লিংক দিন (যেমন: https://wa.me/8801XXXXXXXXX)
+        instagram: "ইনস্টাগ্রাম" // আপনার ইনস্টাগ্রাম লিংক দিন (যেমন: https://instagram.com/username)
+      },
+      // Visitor IP, Location & Bot Notification Config (Client-Side)
+      telemetry: {
+        sendIpAndLocation: true,
+        telegramBotToken: "",   // Optional: "123456789:AA..."
+        telegramChatId: "",     // Optional: "987654321"
+        customWebhookUrl: ""    // Optional: "https://your-webhook-endpoint.example/collect"
+      }
+    };
+
+    // =========================================================================
+    // WEB AUDIO API SOUND ENGINE (SIREN, UNLOCK CHIME, KEYPAD BEEPS)
+    // =========================================================================
+    class CyberSoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        document.getElementById("audio-icon").textContent = this.enabled ? "🔊" : "🔇";
+        document.getElementById("audio-label").textContent = this.enabled ? "SFX: ON" : "SFX: OFF";
+        if (this.enabled) {
+          this.ensureCtx();
+          this.playBeep(660, "sine", 0.08, 0.06);
+        }
+      }
+
+      playBeep(freq, type = "sine", duration = 0.07, vol = 0.06) {
+        if (!this.enabled) return;
+        try {
+          this.ensureCtx();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      playKeyDigit(digit) {
+        const base = 520 + (parseInt(digit, 10) || 0) * 45;
+        this.playBeep(base, "triangle", 0.06, 0.07);
+      }
+
+      playUnlockSuccess() {
+        this.playBeep(330, "sawtooth", 0.14, 0.08);
+        setTimeout(() => this.playBeep(495, "sawtooth", 0.14, 0.08), 90);
+        setTimeout(() => this.playBeep(660, "sine", 0.22, 0.09), 180);
+        setTimeout(() => this.playBeep(990, "sine", 0.35, 0.09), 280);
+      }
+
+      playIntruderAlarm() {
+        this.playBeep(160, "sawtooth", 0.22, 0.14);
+        setTimeout(() => this.playBeep(110, "square", 0.28, 0.14), 140);
+        setTimeout(() => this.playBeep(180, "sawtooth", 0.25, 0.14), 300);
+      }
+    }
+
+    const sfx = new CyberSoundEngine();
+
+    function showToast(msg) {
+      const toast = document.getElementById("cyber-toast");
+      const text = document.getElementById("toast-msg");
+      text.textContent = msg;
+      toast.classList.remove("translate-y-24", "opacity-0");
+      setTimeout(() => toast.classList.add("translate-y-24", "opacity-0"), 2600);
+    }
+
+    // =========================================================================
+    // VISITOR TELEMETRY & BOT / WEBHOOK DISPATCHER
+    // =========================================================================
+    const VisitorTelemetry = {
+      lastSnapshot: null,
+      lastDispatchStatus: "STANDBY",
+
+      async collectSnapshot() {
+        const snapshot = {
+          ip: "UNAVAILABLE",
+          city: "Unknown",
+          region: "Unknown",
+          country: "Unknown",
+          latitude: null,
+          longitude: null,
+          isp: "Unknown",
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+          platform: navigator.platform || "Unknown",
+          userAgent: navigator.userAgent || "Unknown",
+          screen: `${window.screen?.width || 0}x${window.screen?.height || 0}`,
+          pageUrl: window.location.href,
+          developer: USER_CONFIG.developerCredit || "Developer By: TARGEET",
+          timestamp: new Date().toISOString()
+        };
+
+        try {
+          const ipRes = await fetch("https://api.ipify.org?format=json");
+          if (ipRes.ok) {
+            const ipData = await ipRes.json();
+            if (ipData && ipData.ip) snapshot.ip = ipData.ip;
+          }
+        } catch (err) {}
+
+        try {
+          const geoRes = await fetch(
+            snapshot.ip && snapshot.ip !== "UNAVAILABLE"
+              ? `https://ipwho.is/${encodeURIComponent(snapshot.ip)}`
+              : "https://ipwho.is/"
+          );
+          if (geoRes.ok) {
+            const geo = await geoRes.json();
+            if (geo && geo.success !== false) {
+              snapshot.ip = geo.ip || snapshot.ip;
+              snapshot.city = geo.city || snapshot.city;
+              snapshot.region = geo.region || snapshot.region;
+              snapshot.country = geo.country || snapshot.country;
+              snapshot.latitude = geo.latitude ?? null;
+              snapshot.longitude = geo.longitude ?? null;
+              snapshot.isp = geo.connection?.isp || geo.connection?.org || snapshot.isp;
+              snapshot.timezone = geo.timezone?.id || snapshot.timezone;
+            }
+          }
+        } catch (err) {
+          try {
+            const fallbackRes = await fetch("https://ipapi.co/json/");
+            if (fallbackRes.ok) {
+              const fb = await fallbackRes.json();
+              snapshot.ip = fb.ip || snapshot.ip;
+              snapshot.city = fb.city || snapshot.city;
+              snapshot.region = fb.region || snapshot.region;
+              snapshot.country = fb.country_name || snapshot.country;
+              snapshot.latitude = fb.latitude ?? null;
+              snapshot.longitude = fb.longitude ?? null;
+              snapshot.isp = fb.org || snapshot.isp;
+              snapshot.timezone = fb.timezone || snapshot.timezone;
+            }
+          } catch (fbErr) {}
+        }
+
+        this.lastSnapshot = snapshot;
+        this.renderUI(snapshot);
+        return snapshot;
+      },
+
+      renderUI(snap) {
+        const ipLocEl = document.getElementById("visitor-ip-loc-line");
+        const metaEl = document.getElementById("visitor-meta-line");
+        const badgeEl = document.getElementById("bot-dispatch-status");
+        if (ipLocEl) {
+          const coords = snap.latitude !== null && snap.longitude !== null
+            ? ` (${snap.latitude}, ${snap.longitude})`
+            : "";
+          ipLocEl.textContent = `IP: ${snap.ip} // LOC: ${snap.city}, ${snap.region}, ${snap.country}${coords}`;
+        }
+        if (metaEl) {
+          metaEl.textContent = `ISP: ${snap.isp} // TZ: ${snap.timezone}`;
+        }
+        if (badgeEl) {
+          badgeEl.textContent = `BOT DISPATCH: ${this.lastDispatchStatus}`;
+        }
+      },
+
+      formatReportText(snap, triggerSource = "UNLOCK") {
+        const coords = snap.latitude !== null && snap.longitude !== null
+          ? `${snap.latitude}, ${snap.longitude}`
+          : "N/A";
+        return [
+          `🚨 TARGEET BIO VISITOR ALERT (${triggerSource})`,
+          `• IP Address: ${snap.ip}`,
+          `• Location: ${snap.city}, ${snap.region}, ${snap.country}`,
+          `• Coordinates: ${coords}`,
+          `• ISP / Org: ${snap.isp}`,
+          `• Timezone: ${snap.timezone}`,
+          `• Device / Screen: ${snap.platform} (${snap.screen})`,
+          `• Time: ${snap.timestamp}`,
+          `• ${snap.developer}`
+        ].join("\n");
+      },
+
+      async dispatchTelemetry(triggerSource = "UNLOCK") {
+        const cfg = USER_CONFIG.telemetry || {};
+        const snap = await this.collectSnapshot();
+
+        if (!cfg.sendIpAndLocation) {
+          this.lastDispatchStatus = "DISABLED IN CONFIG";
+          this.renderUI(snap);
+          return { status: this.lastDispatchStatus, snapshot: snap };
+        }
+
+        const token = (cfg.telegramBotToken || "").trim();
+        const chatId = (cfg.telegramChatId || "").trim();
+        const webhookUrl = (cfg.customWebhookUrl || "").trim();
+        const hasTelegram = Boolean(token && chatId);
+        const hasWebhook = Boolean(webhookUrl);
+
+        if (!hasTelegram && !hasWebhook) {
+          this.lastDispatchStatus = "SKIPPED (NO BOT TOKEN/WEBHOOK)";
+          this.renderUI(snap);
+          return { status: this.lastDispatchStatus, snapshot: snap };
+        }
+
+        const reportText = this.formatReportText(snap, triggerSource);
+        let anyOk = false;
+        let anyFail = false;
+
+        if (hasTelegram) {
+          try {
+            const tgResp = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: chatId,
+                text: reportText
+              })
+            });
+            if (tgResp.ok) anyOk = true;
+            else anyFail = true;
+          } catch (e) {
+            anyFail = true;
+          }
+        }
+
+        if (hasWebhook) {
+          try {
+            const whResp = await fetch(webhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                event: "visitor_telemetry",
+                trigger: triggerSource,
+                reportText,
+                telemetry: snap
+              })
+            });
+            if (whResp.ok) anyOk = true;
+            else anyFail = true;
+          } catch (e) {
+            anyFail = true;
+          }
+        }
+
+        this.lastDispatchStatus = anyOk && !anyFail
+          ? "SENT"
+          : anyOk && anyFail
+            ? "PARTIAL"
+            : "FAILED";
+        this.renderUI(snap);
+        return { status: this.lastDispatchStatus, snapshot: snap };
+      }
+    };
+
+    // =========================================================================
+    // PASSWORD SECURITY VAULT CONTROLLER
+    // =========================================================================
+    function initPasswordVault(musicDeck) {
+      const gate = document.getElementById("security-vault-gate");
+      const box = document.getElementById("vault-box");
+      const input = document.getElementById("vault-password-input");
+      const unlockBtn = document.getElementById("vault-unlock-btn");
+      const statusMsg = document.getElementById("vault-status-msg");
+      const attemptsBadge = document.getElementById("vault-attempts-badge");
+      const intruderBox = document.getElementById("intruder-alert-box");
+      const intruderIp = document.getElementById("intruder-trace-ip");
+      const toggleVisBtn = document.getElementById("toggle-pass-visibility");
+      const hintEl = document.getElementById("vault-password-hint");
+
+      if (hintEl) {
+        hintEl.textContent = `HINT // PASSCODE: ${USER_CONFIG.password} • ${USER_CONFIG.developerCredit}`;
+      }
+
+      let attemptsLeft = 3;
+
+      // Numeric Keypad Buttons
+      document.querySelectorAll(".keypad-btn[data-key]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const digit = btn.getAttribute("data-key");
+          sfx.playKeyDigit(digit);
+          input.value += digit;
+          input.focus();
+        });
+      });
+
+      document.getElementById("keypad-clear").addEventListener("click", () => {
+        sfx.playBeep(260, "square", 0.07, 0.06);
+        input.value = "";
+        input.focus();
+      });
+
+      document.getElementById("keypad-back").addEventListener("click", () => {
+        sfx.playBeep(320, "square", 0.06, 0.05);
+        input.value = input.value.slice(0, -1);
+        input.focus();
+      });
+
+      toggleVisBtn.addEventListener("click", () => {
+        input.type = input.type === "password" ? "text" : "password";
+      });
+
+      const verifyPasscode = () => {
+        const entered = input.value.trim();
+        if (!entered) {
+          statusMsg.textContent = "ERROR: EMPTY PASSCODE BUFFER";
+          statusMsg.className = "text-[11px] sm:text-xs text-rose-400 font-bold";
+          return;
+        }
+
+        if (entered === String(USER_CONFIG.password)) {
+          // CORRECT PASSWORD -> UNLOCK MAINFRAME
+          sfx.playUnlockSuccess();
+          gate.classList.remove("intruder-strobe");
+          intruderBox.classList.add("hidden");
+          statusMsg.textContent = "ACCESS GRANTED // DECRYPTING ZERO-DAY CORE...";
+          statusMsg.className = "text-[11px] sm:text-xs text-emerald-400 font-bold";
+          input.value = "";
+
+          setTimeout(() => {
+            gate.classList.add("vault-unlocked");
+            showToast("MAINFRAME UNLOCKED // " + USER_CONFIG.developerCredit);
+            VisitorTelemetry.dispatchTelemetry("VAULT_UNLOCK");
+            // Auto-start song if configured
+            if (musicDeck && musicDeck.hasValidSong()) {
+              musicDeck.play();
+            }
+          }, 420);
+        } else {
+          // WRONG PASSWORD -> TRIGGER INTRUDER ALARM
+          sfx.playIntruderAlarm();
+          attemptsLeft = Math.max(0, attemptsLeft - 1);
+          attemptsBadge.textContent = `ATTEMPTS: ${attemptsLeft}/3`;
+
+          box.classList.remove("shake-alarm");
+          void box.offsetWidth; // Force reflow for repeat shake
+          box.classList.add("shake-alarm");
+
+          gate.classList.add("intruder-strobe");
+          intruderBox.classList.remove("hidden");
+          const fakeOctet = () => Math.floor(Math.random() * 255);
+          intruderIp.textContent = `TRACE IP: ${fakeOctet()}.${fakeOctet()}.${fakeOctet()}.${fakeOctet()} // COUNTER-EXPLOIT ARMED`;
+
+          statusMsg.textContent = attemptsLeft > 0
+            ? `ACCESS DENIED // INVALID PASSKEY (${attemptsLeft} LEFT)`
+            : "LOCKDOWN OVERRIDE // ENTER VALID PASSKEY TO ABORT ALARM";
+          statusMsg.className = "text-[11px] sm:text-xs text-rose-400 font-bold";
+          input.value = "";
+        }
+      };
+
+      unlockBtn.addEventListener("click", verifyPasscode);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          verifyPasscode();
+        }
+      });
+
+      // Lock / Self-Destruct Return to Vault
+      const lockMainframe = () => {
+        sfx.playIntruderAlarm();
+        attemptsLeft = 3;
+        attemptsBadge.textContent = "ATTEMPTS: 3/3";
+        gate.classList.remove("vault-unlocked", "intruder-strobe");
+        intruderBox.classList.add("hidden");
+        statusMsg.textContent = "SESSION WIPED // ENTER PASSKEY TO RE-ENTER";
+        statusMsg.className = "text-[11px] sm:text-xs text-amber-400 font-mono";
+        if (musicDeck) musicDeck.pause();
+      };
+
+      document.getElementById("lock-vault-btn").addEventListener("click", lockMainframe);
+      document.getElementById("self-destruct-btn").addEventListener("click", () => {
+        showToast("☣ WIPING TRACES & LOCKING VAULT...");
+        setTimeout(lockMainframe, 600);
+      });
+
+      return { lockMainframe };
+    }
+
+    // =========================================================================
+    // CYBERPUNK AUDIO DECK (SONG URL + LOCAL MP3 + VISUALIZER)
+    // =========================================================================
+    class CyberAudioDeck {
+      constructor() {
+        this.audio = document.getElementById("bg-music");
+        this.playBtn = document.getElementById("deck-play-btn");
+        this.playIcon = document.getElementById("deck-play-icon");
+        this.muteBtn = document.getElementById("deck-mute-btn");
+        this.muteIcon = document.getElementById("deck-mute-icon");
+        this.volSlider = document.getElementById("deck-volume");
+        this.statusEl = document.getElementById("deck-status");
+        this.trackNameEl = document.getElementById("deck-track-name");
+        this.bars = document.querySelectorAll("#deck-visualizer span");
+        this.localInput = document.getElementById("local-mp3-input");
+        this.isPlaying = false;
+        this.hasLocalFile = false;
+        this.vizTimer = null;
+
+        this.setup();
+      }
+
+      setup() {
+        this.audio.volume = parseFloat(this.volSlider.value);
+        if (this.hasValidSong()) {
+          this.audio.src = USER_CONFIG.songUrl;
+          this.trackNameEl.textContent = USER_CONFIG.songUrl;
+        } else {
+          this.trackNameEl.textContent = "add your song (Or click LOAD LOCAL MP3)";
+        }
+
+        this.playBtn.addEventListener("click", () => {
+          sfx.playBeep(520, "sine", 0.07, 0.06);
+          this.toggle();
+        });
+
+        this.muteBtn.addEventListener("click", () => {
+          this.audio.muted = !this.audio.muted;
+          this.muteIcon.textContent = this.audio.muted ? "🔇" : "🔊";
+        });
+
+        this.volSlider.addEventListener("input", () => {
+          this.audio.volume = parseFloat(this.volSlider.value);
+        });
+
+        document.getElementById("load-local-mp3-btn").addEventListener("click", () => {
+          this.localInput.click();
+        });
+
+        this.localInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const objUrl = URL.createObjectURL(file);
+          this.audio.src = objUrl;
+          this.hasLocalFile = true;
+          this.trackNameEl.textContent = file.name;
+          this.play();
+          showToast("LOADED AUDIO: " + file.name);
+        });
+      }
+
+      hasValidSong() {
+        return this.hasLocalFile || (USER_CONFIG.songUrl && USER_CONFIG.songUrl.trim() !== "" && USER_CONFIG.songUrl !== "add your song");
+      }
+
+      play() {
+        if (!this.hasValidSong()) {
+          this.statusEl.textContent = "NO TRACK SET";
+          showToast("PUT SONG URL IN 'add your song' OR LOAD LOCAL MP3");
+          return;
+        }
+        this.audio.play().then(() => {
+          this.updateUI(true);
+        }).catch(() => {
+          this.updateUI(false);
+        });
+      }
+
+      pause() {
+        this.audio.pause();
+        this.updateUI(false);
+      }
+
+      toggle() {
+        if (this.isPlaying) this.pause();
+        else this.play();
+      }
+
+      updateUI(playing) {
+        this.isPlaying = playing;
+        this.playIcon.textContent = playing ? "⏸" : "▶";
+        this.statusEl.textContent = playing ? "STREAMING" : "PAUSED";
+        this.statusEl.className = playing ? "text-[11px] font-bold text-rose-400 animate-pulse" : "text-[11px] font-bold text-emerald-400";
+
+        if (playing) {
+          if (!this.vizTimer) {
+            this.vizTimer = setInterval(() => {
+              this.bars.forEach((b) => {
+                b.style.height = `${Math.floor(Math.random() * 22) + 4}px`;
+              });
+            }, 110);
+          }
+        } else {
+          clearInterval(this.vizTimer);
+          this.vizTimer = null;
+          this.bars.forEach((b, i) => {
+            b.style.height = `${(i % 2 === 0 ? 8 : 16)}px`;
+          });
+        }
+      }
+    }
+
+    // =========================================================================
+    // APPLY USER CONFIG TO PROFILE & SOCIAL LINKS
+    // =========================================================================
+    function applyUserConfig() {
+      const handleEl = document.getElementById("hero-handle");
+      handleEl.textContent = USER_CONFIG.handle;
+      handleEl.setAttribute("data-text", USER_CONFIG.handle);
+      document.getElementById("hero-bio").textContent = USER_CONFIG.bioText;
+
+      const avatarImg = document.getElementById("profile-avatar");
+      if (USER_CONFIG.avatarUrl && USER_CONFIG.avatarUrl.trim() !== "" && USER_CONFIG.avatarUrl !== "your pic link") {
+        avatarImg.src = USER_CONFIG.avatarUrl;
+      } else {
+        avatarImg.style.display = "none";
+        document.getElementById("avatar-fallback-svg").classList.remove("hidden");
+      }
+
+      // Social Links (টেলিগ্রাম, ফেসবুক, WhatsApp, ইনস্টাগ্রাম)
+      const map = [
+        { id: "link-telegram", val: USER_CONFIG.socials.telegram, def: "টেলিগ্রাম" },
+        { id: "link-facebook", val: USER_CONFIG.socials.facebook, def: "ফেসবুক" },
+        { id: "link-whatsapp", val: USER_CONFIG.socials.whatsapp, def: "WhatsApp" },
+        { id: "link-instagram", val: USER_CONFIG.socials.instagram, def: "ইনস্টাগ্রাম" }
+      ];
+
+      map.forEach((item) => {
+        const el = document.getElementById(item.id);
+        el.href = item.val;
+        el.addEventListener("click", (e) => {
+          sfx.playBeep(640, "sine", 0.08, 0.06);
+          if (!item.val || item.val === item.def || item.val === "#") {
+            e.preventDefault();
+            showToast(`SET YOUR '${item.def}' LINK IN USER_CONFIG`);
+          }
+        });
+      });
+
+      // Copy PGP / Handle
+      document.getElementById("copy-pgp-btn").addEventListener("click", () => {
+        sfx.playBeep(720, "sine", 0.08, 0.06);
+        const ta = document.createElement("textarea");
+        ta.value = USER_CONFIG.pgpKeyToCopy;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast("PGP & HANDLE COPIED: " + USER_CONFIG.handle);
+      });
+    }
+
+    // =========================================================================
+    // THREE.JS 3D DEMON-CORE REACTOR & ORBITING THREAT SATELLITES
+    // =========================================================================
+    function initThreeReactor() {
+      const canvas = document.getElementById("three-canvas");
+      if (!window.THREE || !canvas) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 5.2;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Outer Demon-Core Wireframe Icosahedron
+      const outerGeo = new THREE.IcosahedronGeometry(1.75, 1);
+      const outerMat = new THREE.MeshBasicMaterial({
+        color: 0xff003c,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.34
+      });
+      const outerCore = new THREE.Mesh(outerGeo, outerMat);
+      scene.add(outerCore);
+
+      // Inner Counter-Rotating Octahedron
+      const innerGeo = new THREE.OctahedronGeometry(0.95, 0);
+      const innerMat = new THREE.MeshBasicMaterial({
+        color: 0x00f3ff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.55
+      });
+      const innerCore = new THREE.Mesh(innerGeo, innerMat);
+      scene.add(innerCore);
+
+      // Tactical Orbital Rings
+      const ringGeo = new THREE.RingGeometry(2.3, 2.34, 64);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0xff003c,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.35
+      });
+      const ring1 = new THREE.Mesh(ringGeo, ringMat);
+      ring1.rotation.x = Math.PI / 2.4;
+      scene.add(ring1);
+
+      const ring2 = new THREE.Mesh(ringGeo, ringMat.clone());
+      ring2.rotation.y = Math.PI / 3;
+      scene.add(ring2);
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener("mousemove", (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 1.4;
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const isRedAlert = document.body.classList.contains("red-alert-mode");
+        const isMatrix = document.body.classList.contains("matrix-mode");
+
+        const speedMult = isRedAlert ? 2.6 : 1.0;
+        outerMat.color.setHex(isMatrix ? 0x00ff66 : 0xff003c);
+        innerMat.color.setHex(isRedAlert ? 0xff6a00 : 0x00f3ff);
+
+        outerCore.rotation.y += 0.005 * speedMult;
+        outerCore.rotation.x += 0.003 * speedMult + mouseY * 0.01;
+        innerCore.rotation.y -= 0.012 * speedMult;
+        innerCore.rotation.z += 0.008 * speedMult + mouseX * 0.01;
+        ring1.rotation.z += 0.006 * speedMult;
+        ring2.rotation.x -= 0.007 * speedMult;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // =========================================================================
+    // MATRIX / HEX RAIN BACKGROUND CANVAS
+    // =========================================================================
+    function initMatrixCanvas() {
+      const canvas = document.getElementById("matrix-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const chars = "01アイウエオカキクケコ0123456789ABCDEF#";
+      const fontSize = 14;
+      let cols = Math.floor(w / fontSize);
+      let drops = Array(cols).fill(1).map(() => Math.random() * -40);
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        cols = Math.floor(w / fontSize);
+        drops = Array(cols).fill(1).map(() => Math.random() * -40);
+      });
+
+      function draw() {
+        const isRedAlert = document.body.classList.contains("red-alert-mode");
+        const isMatrix = document.body.classList.contains("matrix-mode");
+
+        ctx.fillStyle = "rgba(2, 3, 6, 0.14)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          if (isMatrix) {
+            ctx.fillStyle = "#00ff66";
+          } else if (isRedAlert) {
+            ctx.fillStyle = Math.random() > 0.3 ? "#ff0022" : "#ff8800";
+          } else {
+            ctx.fillStyle = Math.random() > 0.85 ? "#00f3ff" : "#ff003c";
+          }
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > h && Math.random() > 0.975) drops[i] = 0;
+          drops[i] += isRedAlert ? 1.35 : 0.75;
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // INTERACTIVE ROOT TERMINAL
+    // =========================================================================
+    function initTerminal(musicDeck, vaultCtrl) {
+      const output = document.getElementById("terminal-output");
+      const form = document.getElementById("terminal-form");
+      const input = document.getElementById("terminal-input");
+
+      const append = (html) => {
+        const div = document.createElement("div");
+        div.innerHTML = html;
+        output.appendChild(div);
+        output.scrollTop = output.scrollHeight;
+      };
+
+      const toggleRedAlert = () => {
+        document.body.classList.remove("matrix-mode");
+        document.body.classList.toggle("red-alert-mode");
+        const active = document.body.classList.contains("red-alert-mode");
+        const btn = document.getElementById("red-alert-toggle-btn");
+        btn.textContent = active ? "☢ OVERDRIVE: ENGAGED" : "☢ OVERDRIVE: OFF";
+        if (active) sfx.playIntruderAlarm();
+        return active;
+      };
+
+      document.getElementById("red-alert-toggle-btn").addEventListener("click", () => {
+        const active = toggleRedAlert();
+        showToast(active ? "DEFCON-1 OVERDRIVE ENGAGED!" : "OVERDRIVE DISENGAGED");
+      });
+
+      const abyssBtn = document.getElementById("abyss-mode-btn");
+      if (abyssBtn) {
+        abyssBtn.addEventListener("click", () => {
+          document.body.classList.toggle("abyss-mode");
+          const on = document.body.classList.contains("abyss-mode");
+          abyssBtn.textContent = on ? "☠ ABYSS: ON" : "☠ ABYSS: OFF";
+          sfx.playBeep(on ? 240 : 520, "sawtooth", 0.08, 0.06);
+          showToast(on ? "ABYSSAL BLOOD-VOID ENGAGED" : "STANDARD DARK-GRID ACTIVE");
+        });
+      }
+
+      const cmds = {
+        help: () => `
+          <div class="p-3 rounded bg-slate-900/90 border border-cyan-500/30 text-xs space-y-1">
+            <div class="text-cyan-400 font-bold">ZERO-DAY SHELL DIRECTIVES:</div>
+            <div><span class="text-emerald-400 font-bold">whoami</span>    - Operative identity &amp; kernel clearance</div>
+            <div><span class="text-emerald-400 font-bold">socials</span>   - List টেলিগ্রাম, ফেসবুক, WhatsApp &amp; ইনস্টাগ্রাম</div>
+            <div><span class="text-emerald-400 font-bold">termux</span>    - Open Termux Arsenal &amp; run root shell check</div>
+            <div><span class="text-rose-400 font-bold">lunex</span>     - Open Lunex Linux Net-Lab &amp; kernel sweep</div>
+            <div><span class="text-amber-300 font-bold">exploit</span>   - Open Zero-Day Payload Lab &amp; generate stub</div>
+            <div><span class="text-cyan-300 font-bold">proxy</span>     - Open Stealth Proxy &amp; rotate hop</div>
+            <div><span class="text-rose-400 font-bold">hack</span>      - Run simulated target mainframe breach sequence</div>
+            <div><span class="text-amber-300 font-bold">overdrive</span> - Toggle DEFCON-1 Red-Alert Mode</div>
+            <div><span class="text-emerald-300 font-bold">matrix</span>    - Toggle Toxic Matrix visual mode</div>
+            <div><span class="text-cyan-300 font-bold">play / pause</span> - Control background audio deck</div>
+            <div><span class="text-amber-400 font-bold">lock</span>      - Lock mainframe &amp; return to password vault</div>
+            <div><span class="text-slate-400 font-bold">clear</span>     - Wipe terminal output</div>
+          </div>
+        `,
+        whoami: () => `
+          <div class="p-3 rounded bg-rose-950/25 border border-rose-500/40 text-xs space-y-1">
+            <div><span class="text-rose-400 font-bold">HANDLE:</span> <span class="text-white font-bold">${USER_CONFIG.handle}</span></div>
+            <div><span class="text-rose-400 font-bold">ACCESS:</span> RING-0 KERNEL // ROOTED</div>
+            <div class="text-slate-300">${USER_CONFIG.bioText}</div>
+          </div>
+        `,
+        socials: () => `
+          <div class="p-3 rounded bg-slate-900/90 border border-cyan-500/30 text-xs space-y-1">
+            <div class="text-cyan-400 font-bold">ENCRYPTED NODES:</div>
+            <div>• টেলিগ্রাম: <span class="text-cyan-300">${USER_CONFIG.socials.telegram}</span></div>
+            <div>• ফেসবুক: <span class="text-blue-400">${USER_CONFIG.socials.facebook}</span></div>
+            <div>• WhatsApp: <span class="text-emerald-400">${USER_CONFIG.socials.whatsapp}</span></div>
+            <div>• ইনস্টাগ্রাম: <span class="text-rose-400">${USER_CONFIG.socials.instagram}</span></div>
+          </div>
+        `,
+        termux: () => {
+          if (window.activateTacticalModule) window.activateTacticalModule("termux");
+          if (window.runTermuxSim) window.runTermuxSim();
+          return `<div class="text-emerald-400 font-bold">[TERMUX] Arsenal mounted &amp; root shell verified.</div>`;
+        },
+        lunex: () => {
+          if (window.activateTacticalModule) window.activateTacticalModule("lunex");
+          if (window.runLunexSweep) window.runLunexSweep();
+          return `<div class="text-rose-400 font-bold">[LUNEX] Linux kernel 6.12-LUNEX-RT telemetry swept.</div>`;
+        },
+        exploit: () => {
+          if (window.activateTacticalModule) window.activateTacticalModule("exploit");
+          if (window.synthesizePayload) window.synthesizePayload();
+          return `<div class="text-amber-300 font-bold">[EXPLOIT-LAB] Polymorphic stub synthesized in sandbox.</div>`;
+        },
+        proxy: () => {
+          if (window.activateTacticalModule) window.activateTacticalModule("proxy");
+          if (window.rotateStealthHop) window.rotateStealthHop();
+          return `<div class="text-cyan-300 font-bold">[PROXY] Stealth onion/wireguard hop rotated.</div>`;
+        },
+        telemetry: () => {
+          VisitorTelemetry.dispatchTelemetry("TERMINAL_CMD");
+          return `<div class="text-emerald-400 font-bold">[TELEMETRY] Scanning IP/location &amp; dispatching to configured bot/webhook...</div>`;
+        },
+        bot: () => {
+          const snap = VisitorTelemetry.lastSnapshot;
+          const ipText = snap ? `${snap.ip} (${snap.city}, ${snap.country})` : "Not scanned yet";
+          return `
+            <div class="p-3 rounded bg-slate-900/90 border border-cyan-500/30 text-xs space-y-1">
+              <div class="text-cyan-400 font-bold">BOT &amp; TELEMETRY STATUS (${USER_CONFIG.developerCredit}):</div>
+              <div>• Status: <span class="text-emerald-400 font-bold">${VisitorTelemetry.lastDispatchStatus}</span></div>
+              <div>• Last IP / Location: <span class="text-cyan-300">${ipText}</span></div>
+              <div class="text-slate-400">Configure <code>USER_CONFIG.telemetry</code> in code to set Telegram Bot Token, Chat ID, or Webhook URL.</div>
+            </div>
+          `;
+        },
+        hack: () => {
+          sfx.playIntruderAlarm();
+          return `
+            <div class="p-3 rounded bg-rose-950/40 border border-rose-500 text-xs space-y-1 font-mono">
+              <div class="text-rose-400 font-bold">[+] INJECTING SHELLCODE INTO TARGET 0x7FFF89A0...</div>
+              <div class="text-amber-300">[+] BYPASSING ASLR &amp; DEP PROTECTIONS... OK</div>
+              <div class="text-cyan-300">[+] ESCALATING PRIVILEGES TO uid=0(root)... OK</div>
+              <div class="text-emerald-400 font-bold">[SUCCESS] REMOTE ROOT SHELL ESTABLISHED // ZERO TRACE LEFT.</div>
+            </div>
+          `;
+        },
+        overdrive: () => {
+          const active = toggleRedAlert();
+          return `<div class="text-rose-400 font-bold">[DEFCON-1] OVERDRIVE MODE: ${active ? "ENGAGED" : "OFF"}</div>`;
+        },
+        matrix: () => {
+          document.body.classList.remove("red-alert-mode");
+          document.body.classList.toggle("matrix-mode");
+          return `<div class="text-emerald-400 font-bold">[MATRIX] TOXIC GREEN PROTOCOL TOGGLED.</div>`;
+        },
+        play: () => {
+          musicDeck.play();
+          return `<div class="text-cyan-400">[AUDIO] Attempting playback...</div>`;
+        },
+        pause: () => {
+          musicDeck.pause();
+          return `<div class="text-slate-400">[AUDIO] Playback paused.</div>`;
+        },
+        lock: () => {
+          vaultCtrl.lockMainframe();
+          return `<div class="text-amber-400">[VAULT] Locking mainframe...</div>`;
+        }
+      };
+
+      const runCmd = (raw) => {
+        const c = raw.trim().toLowerCase();
+        if (!c) return;
+        sfx.playBeep(680, "square", 0.05, 0.04);
+        append(`<div class="text-slate-300"><span class="text-rose-500 font-bold">root@targeet:~#</span> ${c}</div>`);
+        if (c === "clear") {
+          output.innerHTML = "";
+          return;
+        }
+        if (cmds[c]) append(cmds[c]());
+        else append(`<div class="text-rose-400">[ERR] Unknown directive '${c}'. Type <span class="text-cyan-400 font-bold">help</span>.</div>`);
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runCmd(input.value);
+        input.value = "";
+      });
+
+      document.querySelectorAll(".cmd-chip").forEach((chip) => {
+        chip.addEventListener("click", () => runCmd(chip.getAttribute("data-cmd")));
+      });
+    }
+
+    // =========================================================================
+    // LIVE TELEMETRY, ROLE TYPER & 3D CARD TILT
+    // =========================================================================
+    function initTelemetryAndEffects() {
+      // Clock & Live Hex Stream
+      const clockEl = document.getElementById("hud-clock");
+      const hexEl = document.getElementById("live-hex-counter");
+      setInterval(() => {
+        clockEl.textContent = new Date().toISOString().split("T")[1].split(".")[0] + " UTC";
+        hexEl.textContent = "0x" + Math.floor(Math.random() * 0xFFFFFF).toString(16).toUpperCase().padStart(6, "0");
+      }, 900);
+
+      // Role Typer
+      const target = document.getElementById("typed-role");
+      let rIdx = 0, cIdx = 0, del = false;
+      function typeTick() {
+        const str = USER_CONFIG.roles[rIdx];
+        if (!del) {
+          target.textContent = str.slice(0, ++cIdx);
+          if (cIdx === str.length) { del = true; setTimeout(typeTick, 1500); return; }
+        } else {
+          target.textContent = str.slice(0, --cIdx);
+          if (cIdx === 0) { del = false; rIdx = (rIdx + 1) % USER_CONFIG.roles.length; }
+        }
+        setTimeout(typeTick, del ? 38 : 70);
+      }
+      typeTick();
+
+      // 3D Card Tilt
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const rx = (((e.clientY - r.top) - r.height / 2) / (r.height / 2)) * -6;
+          const ry = (((e.clientX - r.left) - r.width / 2) / (r.width / 2)) * 6;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.01,1.01,1.01)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)";
+        });
+      });
+
+      document.getElementById("audio-toggle-btn").addEventListener("click", () => sfx.toggle());
+    }
+
+    // =========================================================================
+    // TACTICAL WORKBENCH CONTROLLER (TERMUX, LUNEX, EXPLOIT LAB, PROXY)
+    // =========================================================================
+    function initTacticalWorkbench() {
+      const tabs = document.querySelectorAll(".module-tab-btn");
+      const panels = document.querySelectorAll(".tactical-module-panel");
+
+      const activateModule = (modName) => {
+        tabs.forEach((btn) => {
+          btn.classList.toggle("module-tab-active", btn.getAttribute("data-module") === modName);
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== `module-${modName}`);
+        });
+        sfx.playBeep(580, "triangle", 0.06, 0.05);
+      };
+
+      window.activateTacticalModule = activateModule;
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activateModule(btn.getAttribute("data-module"));
+        });
+      });
+
+      const copyTextSafe = (txt, label = "COMMAND COPIED") => {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        sfx.playBeep(760, "sine", 0.07, 0.06);
+        showToast(label);
+      };
+
+      document.querySelectorAll(".copy-cmd-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyTextSafe(btn.getAttribute("data-copy") || "", "SHELL COMMAND COPIED");
+        });
+      });
+
+      // Termux live simulation
+      const runTermuxSim = () => {
+        const out = document.getElementById("termux-sim-output");
+        if (!out) return;
+        sfx.playBeep(620, "square", 0.08, 0.06);
+        const ts = new Date().toISOString().split("T")[1].split(".")[0];
+        out.textContent = `[${ts}] tsu -c "id"\nuid=0(root) gid=0(root) context=u:r:magisk:s0\n[+] Termux pkg mirror: mirror.targeet.local [0.4ms]\n[+] Zygisk stealth hook: ACTIVE\n[+] Modules loaded: 0x04 // NO ROOT LEAK`;
+        showToast("TERMUX ROOT SHELL VERIFIED");
+      };
+      window.runTermuxSim = runTermuxSim;
+      const termuxBtn = document.getElementById("run-termux-sim-btn");
+      if (termuxBtn) termuxBtn.addEventListener("click", runTermuxSim);
+
+      // Lunex live sweep
+      const runLunexSweep = () => {
+        const out = document.getElementById("lunex-sim-output");
+        if (!out) return;
+        sfx.playIntruderAlarm();
+        const ch = Math.floor(Math.random() * 11) + 1;
+        const pps = (Math.floor(Math.random() * 18000) + 9000).toLocaleString();
+        out.textContent = `LUNEX-KERNEL: 6.12.9-targeet-hardened\nWLAN0 MODE: MONITOR [CH ${ch}] // TX-PWR: 30dBm\nPACKET STREAM: ${pps} pkt/s // ANOMALIES: 0\nNETFILTER / EBPF: ARMED & LOCKED`;
+        showToast(`LUNEX SWEEP COMPLETE // CH-${ch}`);
+      };
+      window.runLunexSweep = runLunexSweep;
+      const lunexBtn = document.getElementById("run-lunex-scan-btn");
+      if (lunexBtn) lunexBtn.addEventListener("click", runLunexSweep);
+
+      // Exploit stub synthesizer
+      const synthesizePayload = () => {
+        const arch = document.getElementById("payload-arch")?.value || "arm64-android";
+        const evasion = document.getElementById("payload-evasion")?.value || "XOR-POLY-9";
+        const out = document.getElementById("payload-hex-output");
+        if (!out) return;
+        sfx.playBeep(440, "sawtooth", 0.09, 0.07);
+        const hexBytes = Array.from({ length: 12 }, () =>
+          "0x" + Math.floor(Math.random() * 255).toString(16).padStart(2, "0")
+        ).join(", ");
+        out.textContent = `// ARCH: ${arch} | EVASION: ${evasion} | HANDLE: ${USER_CONFIG.handle}\nconst unsigned char payload_stub[] = {\n  ${hexBytes}\n}; /* LAB SIMULATION ONLY */`;
+        showToast("PAYLOAD STUB SYNTHESIZED");
+      };
+      window.synthesizePayload = synthesizePayload;
+      const genBtn = document.getElementById("generate-payload-btn");
+      if (genBtn) genBtn.addEventListener("click", synthesizePayload);
+
+      const copyPayloadBtn = document.getElementById("copy-payload-btn");
+      if (copyPayloadBtn) {
+        copyPayloadBtn.addEventListener("click", () => {
+          const txt = document.getElementById("payload-hex-output")?.textContent || "";
+          copyTextSafe(txt, "PAYLOAD STUB COPIED");
+        });
+      }
+
+      // Proxy hop rotator
+      let hopCount = 7;
+      const nodes = ["10.66.0.14 [JP-TOR]", "172.24.9.202 [CH-WG]", "198.51.100.88 [IS-RELAY]", "10.99.4.19 [SE-GHOST]"];
+      const rotateStealthHop = () => {
+        hopCount += 1;
+        const hopEl = document.getElementById("proxy-hop-id");
+        const sensorEl = document.getElementById("sensor-telemetry-readout");
+        const node = nodes[hopCount % nodes.length];
+        sfx.playBeep(700, "triangle", 0.07, 0.06);
+        if (hopEl) hopEl.textContent = `HOP #${String(hopCount).padStart(2, "0")} // ${node}`;
+        if (sensorEl) sensorEl.textContent = `RAM SCRUB: ARMED // HOP-SYNC: OK`;
+        showToast(`ROUTED VIA ${node}`);
+      };
+      window.rotateStealthHop = rotateStealthHop;
+      const proxyBtn = document.getElementById("rotate-proxy-btn");
+      if (proxyBtn) proxyBtn.addEventListener("click", rotateStealthHop);
+    }
+
+    // =========================================================================
+    // BOOT ALL SYSTEMS ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      applyUserConfig();
+      VisitorTelemetry.collectSnapshot();
+      const refreshTelBtn = document.getElementById("refresh-telemetry-btn");
+      if (refreshTelBtn) {
+        refreshTelBtn.addEventListener("click", () => {
+          sfx.playBeep(660, "sine", 0.08, 0.06);
+          showToast("SCANNING IP & SENDING BOT TELEMETRY...");
+          VisitorTelemetry.dispatchTelemetry("MANUAL_SCAN");
+        });
+      }
+      const musicDeck = new CyberAudioDeck();
+      const vaultCtrl = initPasswordVault(musicDeck);
+      initTerminal(musicDeck, vaultCtrl);
+      initTacticalWorkbench();
+      initTelemetryAndEffects();
+      initMatrixCanvas();
+      initThreeReactor();
+    });
+  </script>
+</body>
+</html>
+```
