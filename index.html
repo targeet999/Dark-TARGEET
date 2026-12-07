@@ -340,6 +340,13 @@
       color: #ffffff !important;
       box-shadow: 0 0 22px rgba(0, 243, 255, 0.25), inset 0 0 12px rgba(255, 0, 60, 0.25);
     }
+
+    .apk-filter-active {
+      background: rgba(255, 0, 60, 0.25) !important;
+      border-color: var(--secondary) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.22);
+    }
   </style>
 </head>
 <body class="antialiased abyss-mode">
@@ -352,7 +359,7 @@
   <div class="vignette-dark"></div>
 
   <!-- =====================================================================
-       0. EXTREME BIOMETRIC & KEYPAD SECURITY VAULT (PASSWORD GATE)
+       0. EXTREME BIOMETRIC & KEYPAD SECURITY VAULT (LOCK SCREEN WITH YOUR PIC)
        ===================================================================== -->
   <div id="security-vault-gate" class="fixed inset-0 z-50 bg-[#020306]/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
     <div id="vault-box" class="w-full max-w-md cyber-panel corner-bracket rounded-2xl p-5 sm:p-7 border-rose-600/70 shadow-[0_0_60px_rgba(255,0,60,0.3)] my-auto">
@@ -368,13 +375,33 @@
         </span>
       </div>
 
-      <!-- Animated Biometric Reticle & Title -->
-      <div class="text-center space-y-1.5 mb-4">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-rose-950/40 border border-rose-500/60 shadow-[0_0_20px_rgba(255,0,60,0.4)] mb-1">
-          <svg class="w-7 h-7 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
+      <!-- Lock Screen Avatar / Biometric Frame (তোমার ছবি দেওয়ার অপশন) -->
+      <div class="text-center space-y-2 mb-4">
+        <div class="relative inline-flex flex-col items-center">
+          <div class="w-24 h-24 rounded-full p-0.5 bg-gradient-to-tr from-rose-600 via-cyan-400 to-rose-600 shadow-[0_0_25px_rgba(255,0,60,0.55)] overflow-hidden">
+            <div class="w-full h-full rounded-full bg-[#060912] overflow-hidden flex items-center justify-center relative">
+              <img 
+                id="vault-lock-avatar" 
+                src="" 
+                alt="Lock Screen Avatar" 
+                class="hidden w-full h-full object-cover"
+                onerror="this.classList.add('hidden'); document.getElementById('vault-lock-placeholder').classList.remove('hidden');"
+              />
+              <div id="vault-lock-placeholder" class="flex flex-col items-center justify-center p-1 text-center">
+                <svg class="w-7 h-7 text-rose-500 animate-pulse mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                <span class="text-[8px] font-mono text-cyan-300 leading-tight font-bold">add pic link</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="vault-pic-btn" class="mt-1.5 px-2.5 py-0.5 rounded bg-cyan-950/80 hover:bg-cyan-500 text-cyan-300 hover:text-black border border-cyan-500/50 text-[9px] font-bold uppercase cursor-pointer">
+            [ + ADD LOCK PIC ]
+          </button>
+          <input type="file" id="vault-pic-input" accept="image/*" class="hidden" />
         </div>
+
         <h2 class="font-cyber text-lg sm:text-xl font-black tracking-wider text-white uppercase">
           CLEARANCE CODE REQUIRED
         </h2>
@@ -454,7 +481,7 @@
         <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600 pulse-threat"></span>
         <span class="font-cyber font-bold text-rose-500 tracking-wider">DEFCON-1</span>
         <span class="text-slate-500 hidden sm:inline">//</span>
-        <span class="text-cyan-400 font-bold hidden sm:inline">ROOT_SHELL: ACTIVE</span>
+        <a href="#apk-vault-section" class="text-cyan-400 hover:text-white font-bold hidden sm:inline">APK_DEPOT[10]</a>
       </div>
 
       <div class="flex items-center gap-2">
@@ -503,7 +530,7 @@
                 onerror="this.style.display='none'; document.getElementById('avatar-fallback-svg').classList.remove('hidden');"
               />
               <div id="avatar-fallback-svg" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#070a12] to-[#1a0309] p-4">
-                <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-[0_0_15px_rgba(255,0,60,0.9)]">
+                <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow-[0_0_15px_rgba(255,0,60,0.9)]">
                   <circle cx="60" cy="60" r="52" fill="none" stroke="#ff003c" stroke-width="2" stroke-dasharray="8 4"/>
                   <circle cx="60" cy="60" r="43" fill="none" stroke="#00f3ff" stroke-width="1" opacity="0.6"/>
                   <path d="M60 20 C36 20 26 37 26 58 C26 75 37 87 45 93 L45 102 L75 102 L75 93 C83 87 94 75 94 58 C94 37 84 20 60 20 Z" fill="#090c14" stroke="#ff003c" stroke-width="2.5"/>
@@ -512,15 +539,21 @@
                   <line x1="49" y1="76" x2="71" y2="76" stroke="#ff003c" stroke-width="2"/>
                   <line x1="51" y1="83" x2="69" y2="83" stroke="#00ff66" stroke-width="2"/>
                 </svg>
-                <span class="text-[10px] tracking-widest text-rose-400 font-bold mt-1">GHOST_REAPER_0X</span>
+                <span class="text-[11px] tracking-widest text-cyan-300 font-bold mt-1.5">add pic link</span>
               </div>
             </div>
           </div>
-          <div class="mt-3 text-center">
+          <div class="mt-3 text-center space-y-1.5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-950/80 border border-rose-500/50 text-rose-300 text-[11px] font-bold tracking-wider">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               BREACH VERIFIED // RING-0
             </span>
+            <div>
+              <button type="button" id="load-local-pic-btn" class="px-2.5 py-1 rounded bg-cyan-950/80 hover:bg-cyan-500 text-cyan-300 hover:text-black border border-cyan-500/50 text-[10px] font-bold uppercase cursor-pointer">
+                [ LOAD LOCAL PIC ]
+              </button>
+              <input type="file" id="local-pic-input" accept="image/*" class="hidden" />
+            </div>
           </div>
         </div>
 
@@ -548,8 +581,8 @@
           <!-- Live Threat Telemetry Strip -->
           <div class="grid grid-cols-3 gap-3 pt-1 max-w-lg mx-auto lg:mx-0">
             <div class="p-2.5 rounded-lg bg-black/75 border border-rose-500/30">
-              <div class="text-[10px] text-slate-400 uppercase">ZERO-DAYS</div>
-              <div class="text-base sm:text-lg font-cyber font-bold text-rose-500">137+</div>
+              <div class="text-[10px] text-slate-400 uppercase">APK PACKAGES</div>
+              <div class="text-base sm:text-lg font-cyber font-bold text-rose-500">10 APKs</div>
             </div>
             <div class="p-2.5 rounded-lg bg-black/75 border border-cyan-500/30">
               <div class="text-[10px] text-slate-400 uppercase">HEX STREAM</div>
@@ -589,6 +622,42 @@
     </section>
 
     <!-- ===================================================================
+         NEW SECTION: 10 APK DOWNLOAD VAULT
+         =================================================================== -->
+    <section id="apk-vault-section" class="cyber-panel corner-bracket rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-rose-500/30 pb-4">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.25em] text-emerald-400 uppercase">ANDROID REPOSITORY // 10 PACKAGES READY</div>
+          <h2 class="font-cyber text-lg sm:text-2xl font-black text-white tracking-wider mt-0.5">
+            <span class="text-rose-500">//</span> APK DOWNLOAD VAULT
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Click any <span class="text-cyan-300 font-bold">DOWNLOAD APK</span> button below. Update URLs inside <code class="text-emerald-400">APK_VAULT_LIST</code>.
+          </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input 
+            type="text" 
+            id="apk-search-input" 
+            placeholder="Search APK name or tag..." 
+            class="px-3 py-2 rounded-lg bg-black/85 border border-slate-700 focus:border-cyan-400 text-xs text-emerald-300 placeholder-slate-600 focus:outline-none font-mono"
+          />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-filter="ALL" class="apk-filter-btn apk-filter-active px-2.5 py-1.5 rounded-lg bg-[#070a12] border border-slate-700 text-[10px] font-cyber font-bold text-cyan-300 cursor-pointer">ALL (10)</button>
+            <button type="button" data-filter="TERMUX" class="apk-filter-btn px-2.5 py-1.5 rounded-lg bg-[#070a12] border border-slate-700 text-[10px] font-cyber font-bold text-emerald-300 cursor-pointer">TERMUX</button>
+            <button type="button" data-filter="TOOLS" class="apk-filter-btn px-2.5 py-1.5 rounded-lg bg-[#070a12] border border-slate-700 text-[10px] font-cyber font-bold text-cyan-300 cursor-pointer">TOOLS</button>
+            <button type="button" data-filter="MODS" class="apk-filter-btn px-2.5 py-1.5 rounded-lg bg-[#070a12] border border-slate-700 text-[10px] font-cyber font-bold text-rose-300 cursor-pointer">MODS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 APK Cards Grid (Rendered Dynamically from APK_VAULT_LIST) -->
+      <div id="apk-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ===================================================================
          3. CYBERPUNK AUDIO DECK
          =================================================================== -->
     <section class="cyber-panel corner-bracket rounded-2xl p-5 sm:p-6">
@@ -600,10 +669,10 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/40">AUDIO PAYLOAD</span>
-              <span id="deck-status" class="text-[11px] font-bold text-emerald-400">READY</span>
+              <span id="deck-status" class="text-[11px] font-bold text-emerald-400">AUTO-PLAY</span>
             </div>
             <div id="deck-track-name" class="text-xs sm:text-sm font-bold text-white truncate mt-1">
-              add your song
+              https://k.top4top.io/m_3993mygdk0.mp3
             </div>
           </div>
         </div>
@@ -636,7 +705,7 @@
     </section>
 
     <!-- ===================================================================
-         4. ENCRYPTED COMMS / SOCIAL MEDIA UPLINKS (FIXED LINKS & IDS)
+         4. ENCRYPTED COMMS / SOCIAL MEDIA UPLINKS
          =================================================================== -->
     <section class="cyber-panel corner-bracket rounded-2xl p-6 sm:p-7">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
@@ -682,7 +751,7 @@
         </a>
 
         <!-- 3. WhatsApp -->
-        <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="social-uplink-card btn-cyber flex items-center justify-between p-4 rounded-xl bg-[#070a12] hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-400 hover:shadow-[0_0_22px_rgba(0,255,102,0.35)] transition group">
+        <a id="link-whatsapp" href="https://wa.me/8801906292797" target="_blank" rel="noopener noreferrer" class="social-uplink-card btn-cyber flex items-center justify-between p-4 rounded-xl bg-[#070a12] hover:bg-emerald-950/40 border border-slate-700 hover:border-emerald-400 hover:shadow-[0_0_22px_rgba(0,255,102,0.35)] transition group">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
@@ -728,6 +797,7 @@
       <!-- Quick Command Chips -->
       <div class="bg-[#04060a] border-b border-slate-800/80 px-4 py-2.5 flex flex-wrap items-center gap-2">
         <button data-cmd="help" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-rose-600/30 border border-slate-700 hover:border-rose-500 text-xs text-cyan-300 cursor-pointer">help</button>
+        <button data-cmd="apk" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-rose-600/30 border border-rose-500/60 text-xs text-rose-300 font-bold cursor-pointer">apk (10)</button>
         <button data-cmd="whoami" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-rose-600/30 border border-slate-700 hover:border-rose-500 text-xs text-emerald-400 cursor-pointer">whoami</button>
         <button data-cmd="socials" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-cyan-600/30 border border-slate-700 hover:border-cyan-500 text-xs text-cyan-300 cursor-pointer">socials</button>
         <button data-cmd="termux" class="cmd-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-600/30 border border-emerald-500/50 text-xs text-emerald-300 font-bold cursor-pointer">termux</button>
@@ -744,7 +814,7 @@
 
       <div id="terminal-output" class="p-4 sm:p-5 h-64 sm:h-72 overflow-y-auto font-mono text-xs sm:text-sm space-y-2 bg-black/75">
         <div class="text-emerald-400">[ACCESS GRANTED] Black-ICE security perimeter bypassed.</div>
-        <div class="text-slate-400">Type <span class="text-cyan-400 font-bold">help</span> or <span class="text-rose-400 font-bold">telemetry</span> to inspect full hardware &amp; IP fingerprint.</div>
+        <div class="text-slate-400">Type <span class="text-cyan-400 font-bold">help</span>, <span class="text-rose-400 font-bold">apk</span>, or <span class="text-emerald-400 font-bold">telemetry</span>.</div>
       </div>
 
       <form id="terminal-form" class="bg-[#05070d] border-t border-rose-500/35 px-4 py-3 flex items-center gap-2">
@@ -754,7 +824,7 @@
           id="terminal-input" 
           autocomplete="off" 
           spellcheck="false"
-          placeholder="Enter directive (help, telemetry, hack, overdrive, socials, lock)..."
+          placeholder="Enter directive (help, apk, telemetry, hack, overdrive, socials, lock)..."
           class="w-full bg-transparent text-emerald-400 placeholder-slate-600 text-xs sm:text-sm focus:outline-none font-mono"
         />
         <button type="submit" class="px-3 py-1 rounded bg-rose-600/25 hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/60 text-xs font-bold uppercase cursor-pointer">
@@ -991,7 +1061,7 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
   </main>
 
   <!-- Hidden Audio & Local File Elements -->
-  <audio id="bg-music" loop preload="none"></audio>
+  <audio id="bg-music" src="https://k.top4top.io/m_3993mygdk0.mp3" loop preload="auto" autoplay></audio>
   <input type="file" id="local-mp3-input" accept="audio/*" class="hidden" />
 
   <!-- Cyber Toast Notification -->
@@ -1003,9 +1073,105 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT ENGINE: PASSWORD VAULT, ADVANCED TELEMETRY, 3D & SHELL
+       JAVASCRIPT ENGINE: APK VAULT (10 APKS), PASSWORD VAULT, TELEMETRY & SHELL
        ===================================================================== -->
   <script>
+    // =========================================================================
+    // === 10 APK PACKAGES CONFIG ===
+    // =========================================================================
+    const APK_VAULT_LIST = [
+      {
+        id: "APK-01",
+        name: "Termux😎😇",
+        version: "v0.118.2-ROOT",
+        size: "112 MB",
+        category: "TERMUX",
+        desc: "Custom rooted Termux build with pre-configured repo mirrors & shell hooks.",
+        url: "https://drive.google.com/file/d/1sl0U8r8kRBcr92bOWiSrjWX9kr1tuloq/view?usp=drivesdk"
+      },
+      {
+        id: "APK-02",
+        name: "Dlophy_2.7 💀",
+        version: "v0.51.0",
+        size: "18 MB",
+        category: "TERMUX",
+        desc: "Hardware & sensor bridge module for Termux CLI scripts.",
+        url: "https://drive.google.com/file/d/1xlkisnRnc9tPxWO4UiDjGsFM3VrTVVtw/view?usp=drivesdk"
+      },
+      {
+        id: "APK-03",
+        name: "SL_ 2.2☺️🌸",
+        version: "v28.1-CANARY",
+        size: "14 MB",
+        category: "MODS",
+        desc: "Systemless root & Zygisk module loader for Android 14/15.",
+        url: "https://drive.google.com/file/d/1Wxc4IMCpUWlxtyplyZDtMdyIq0-5qNLE/view?usp=drivesdk"
+      },
+      {
+        id: "APK-04",
+        name: "LSPosed Zygisk Module🎀",
+        version: "v1.9.2-MOD",
+        size: "6.4 MB",
+        category: "MODS",
+        desc: "ART hook framework package for runtime Android customization.",
+        url: "https://drive.google.com/file/d/13JFDznFgFrUebJiHFcXJbU1r6CByuiGT/view?usp=drivesdk"
+      },
+      {
+        id: "APK-05",
+        name: "APatch_166daa0🌸☺️",
+        version: "v6.2-PRO",
+        size: "29 MB",
+        category: "TOOLS",
+        desc: "Mobile-to-device ADB & Fastboot debugging utility over USB/Wi-Fi.",
+        url: "https://drive.google.com/file/d/1hVfYprPkvwtvrhY6W1ZW-vhvAUzeHk3E/view?usp=drivesdk"
+      },
+      {
+        id: "APK-06",
+        name: "XDROID SPACE_1.0🐱🐸",
+        version: "v2026.4",
+        size: "42 MB",
+        category: "TERMUX",
+        desc: "Mobile Linux desktop & penetration testing toolkit launcher.",
+        url: "https://drive.google.com/file/d/19fIq8kDvFfcCeQwYnENweu0Sk9Em4_KR/view?usp=drivesdk"
+      },
+      {
+        id: "APK-07",
+        name: "w8premiumyt_1.0 🤭😁",
+        version: "v7.95-ARM64",
+        size: "24 MB",
+        category: "TOOLS",
+        desc: "Host discovery, port sweep, and LAN diagnostic package.",
+        url: "https://drive.google.com/file/d/1vpON7Qhy9wKFj2ergyYYQZvSb_2LKDAu/view?usp=drivesdk"
+      },
+      {
+        id: "APK-08",
+        name: "MT Manager / APK Editor 👾👽",
+        version: "v2.16.3",
+        size: "31 MB",
+        category: "TOOLS",
+        desc: "Archive inspector, DEX/XML editor, and signature tool.",
+        url: "https://drive.google.com/file/d/1iXxSlNW83buc42naJ_COom817mOXgjZz/view?usp=drivesdk"
+      },
+      {
+        id: "APK-09",
+        name: "StrykerOSS_6.5.1💥👻",
+        version: "v3.4-TOR",
+        size: "21 MB",
+        category: "MODS",
+        desc: "Multi-hop routing client with quick node switcher.",
+        url: "https://drive.google.com/file/d/1xyhmVOGgF4AjVofyYDIAbd99iM_h0pvd/view?usp=drivesdk"
+      },
+      {
+        id: "APK-10",
+        name: "SMART CLEANER_1.0🫠🌷",
+        version: "v1.0-DEV",
+        size: "16 MB",
+        category: "MODS",
+        desc: "Custom sandbox utility built by TARGEET for testing.",
+        url: "https://drive.google.com/file/d/1FXX2YZ1q8jsq5XNXvcqm8f33TA-8Ts5w/view?usp=drivesdk"
+      }
+    ];
+
     // =========================================================================
     // === EASY CUSTOMIZATION CONFIG (পাসওয়ার্ড, ছবি, গান, লিংক ও টেলিগ্রাম বট) ===
     // =========================================================================
@@ -1013,8 +1179,9 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
       password: "017556",         // আপনার পাসওয়ার্ড
       developerCredit: "Developer By: TARGEET",
       handle: "TARGEET",
-      avatarUrl: "your pic link", // এখানে আপনার ছবির ডিরেক্ট লিংক দিন
-      songUrl: "add your song",   // এখানে আপনার গানের ডিরেক্ট MP3 লিংক দিন
+      avatarUrl: "https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/on9xpnc6qoigaaglnoim",  // প্রোফাইল ছবির লিংক এখানে দিন
+      lockAvatarUrl: "https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/mtanpfogp6utke0ozefo", // লক স্ক্রিনে আপনার ছবির লিংক এখানে দিন
+      songUrl: "https://orthodox-yellow-cuzkznnk.edgeone.dev/",   // আপনার গানের লিংক
       bioText: "Operating in the deepest layers of Linux kernels, Android root architectures, and zero-day exploit labs. Architecting stealth CLI weapons, custom Zygisk modules, and untraceable dark-web payloads.",
       pgpKeyToCopy: "HANDLE: TARGEET // Developer By: TARGEET // PGP: 0x9F8A-77C2-ZERO-DAY-ROOT",
       roles: [
@@ -1026,18 +1193,18 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
       socials: {
         telegram: "https://t.me/TARGEET404",
         facebook: "https://www.facebook.com/TARGEET.Xylon",
-        whatsapp: "https://wa.me/8801XXXXXXXXX", // আপনার WhatsApp নম্বর দিন
+        whatsapp: "https://wa.me/8801906292797",
         instagram: "https://www.instagram.com/xylon_404?cnvx=eGdvbHo2Yzc4c3J1"
       },
       // Advanced Visitor Telemetry & Telegram Bot Config
       telemetry: {
         sendIpAndLocation: true,
-        sendOnPageLoad: true,        // পেজে ঢোকার সাথে সাথেই ভিজিটর ইনফো পাঠাবে
-        sendOnVaultUnlock: true,     // পাসওয়ার্ড দিয়ে আনলক করলে পাঠাবে
-        sendOnIntruderAlert: true,   // ভুল পাসওয়ার্ড দিলে অ্যালার্ট পাঠাবে
-        telegramBotToken: "8826906969:AAFivSINRfUyHIo_pQYv-CR_oR4N513jghs", // আপনার BotFather টোকেন দিন
-        telegramChatId: "6604537617",             // আপনার Telegram Chat ID দিন
-        customWebhookUrl: ""         // Optional: ব্যাকএন্ড PHP/Webhook URL
+        sendOnPageLoad: true,
+        sendOnVaultUnlock: true,
+        sendOnIntruderAlert: true,
+        telegramBotToken: "8826906969:AAFivSINRfUyHIo_pQYv-CR_oR4N513jghs",
+        telegramChatId: "6604537617",
+        customWebhookUrl: ""
       }
     };
 
@@ -1115,6 +1282,117 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
       text.textContent = msg;
       toast.classList.remove("translate-y-24", "opacity-0");
       setTimeout(() => toast.classList.add("translate-y-24", "opacity-0"), 2600);
+    }
+
+    // =========================================================================
+    // 10-APK VAULT RENDERER, FILTER & DOWNLOAD HANDLER
+    // =========================================================================
+    function initApkVault() {
+      const grid = document.getElementById("apk-cards-grid");
+      const searchInput = document.getElementById("apk-search-input");
+      const filterBtns = document.querySelectorAll(".apk-filter-btn");
+      if (!grid) return;
+
+      let activeCategory = "ALL";
+      let searchQuery = "";
+
+      const badgeColor = (cat) => {
+        if (cat === "TERMUX") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
+        if (cat === "MODS") return "bg-rose-500/15 text-rose-300 border-rose-500/40";
+        return "bg-cyan-500/15 text-cyan-300 border-cyan-500/40";
+      };
+
+      const renderApks = () => {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = APK_VAULT_LIST.filter((apk) => {
+          const matchesCat = activeCategory === "ALL" || apk.category === activeCategory;
+          const matchesQuery =
+            !q ||
+            apk.name.toLowerCase().includes(q) ||
+            apk.id.toLowerCase().includes(q) ||
+            apk.category.toLowerCase().includes(q) ||
+            apk.desc.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="md:col-span-2 p-6 rounded-xl bg-black/80 border border-slate-800 text-center text-xs text-slate-400">
+              No APK matched "<span class="text-cyan-300 font-bold">${searchQuery}</span>".
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((apk) => {
+          const isPlaceholder = !apk.url || apk.url.includes("example.com/apks/");
+          return `
+            <div class="p-4 rounded-xl bg-[#060911]/90 border border-slate-800 hover:border-cyan-400/70 transition flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-cyber font-bold text-rose-400">${apk.id}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeColor(apk.category)}">${apk.category}</span>
+                  </div>
+                  <span class="text-[11px] font-mono text-cyan-300">${apk.version} &bull; ${apk.size}</span>
+                </div>
+                <h3 class="font-cyber text-sm sm:text-base font-bold text-white">${apk.name}</h3>
+                <p class="text-[11px] text-slate-400 leading-relaxed">${apk.desc}</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                <span class="text-[10px] font-mono truncate max-w-[180px] ${isPlaceholder ? "text-amber-400" : "text-emerald-400"}">
+                  ${isPlaceholder ? "SET REAL URL IN CODE" : apk.url}
+                </span>
+                <a 
+                  href="${apk.url}" 
+                  download 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  data-apk-name="${apk.name}"
+                  data-placeholder="${isPlaceholder ? "1" : "0"}"
+                  class="apk-dl-btn btn-cyber shrink-0 px-3.5 py-2 rounded-lg bg-rose-600/25 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/70 font-cyber text-[11px] font-bold uppercase cursor-pointer"
+                >
+                  ⬇ DOWNLOAD APK
+                </a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".apk-dl-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            sfx.playBeep(740, "sine", 0.08, 0.06);
+            const isPlace = btn.getAttribute("data-placeholder") === "1";
+            const appName = btn.getAttribute("data-apk-name") || "APK";
+            if (isPlace) {
+              e.preventDefault();
+              showToast(`REPLACE 'example.com' URL FOR: ${appName}`);
+            } else {
+              showToast(`STARTING DOWNLOAD: ${appName}`);
+            }
+          });
+        });
+      };
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("apk-filter-active"));
+          btn.classList.add("apk-filter-active");
+          activeCategory = btn.getAttribute("data-filter") || "ALL";
+          sfx.playBeep(580, "triangle", 0.06, 0.05);
+          renderApks();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value || "";
+          renderApks();
+        });
+      }
+
+      renderApks();
     }
 
     // =========================================================================
@@ -1366,7 +1644,7 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
     };
 
     // =========================================================================
-    // PASSWORD SECURITY VAULT CONTROLLER
+    // PASSWORD SECURITY VAULT CONTROLLER (WITH LOCK SCREEN PIC UPLOAD)
     // =========================================================================
     function initPasswordVault(musicDeck) {
       const gate = document.getElementById("security-vault-gate");
@@ -1380,6 +1658,45 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
       const toggleVisBtn = document.getElementById("toggle-pass-visibility");
       const hintEl = document.getElementById("vault-password-hint");
 
+      // Lock Screen Picture Setup
+      const vaultPicBtn = document.getElementById("vault-pic-btn");
+      const vaultPicInput = document.getElementById("vault-pic-input");
+      const vaultLockAvatar = document.getElementById("vault-lock-avatar");
+      const vaultLockPlaceholder = document.getElementById("vault-lock-placeholder");
+
+      const setVaultLockImage = (src) => {
+        if (!src || src === "add pic link") return;
+        vaultLockAvatar.src = src;
+        vaultLockAvatar.classList.remove("hidden");
+        vaultLockPlaceholder.classList.add("hidden");
+      };
+
+      const savedVaultPic = localStorage.getItem("targeet_vault_lock_pic");
+      if (savedVaultPic) {
+        setVaultLockImage(savedVaultPic);
+      } else if (USER_CONFIG.lockAvatarUrl && USER_CONFIG.lockAvatarUrl !== "add pic link") {
+        setVaultLockImage(USER_CONFIG.lockAvatarUrl);
+      }
+
+      if (vaultPicBtn && vaultPicInput) {
+        vaultPicBtn.addEventListener("click", () => {
+          sfx.playBeep(640, "sine", 0.07, 0.06);
+          vaultPicInput.click();
+        });
+        vaultPicInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = ev.target.result;
+            setVaultLockImage(dataUrl);
+            try { localStorage.setItem("targeet_vault_lock_pic", dataUrl); } catch (err) {}
+            showToast("LOCK SCREEN PIC UPDATED!");
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
       if (hintEl) {
         hintEl.textContent = `HINT // PASSCODE: ${USER_CONFIG.password} • ${USER_CONFIG.developerCredit}`;
       }
@@ -1392,6 +1709,7 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
           sfx.playKeyDigit(digit);
           input.value += digit;
           input.focus();
+          if (musicDeck && !musicDeck.isPlaying) musicDeck.play();
         });
       });
 
@@ -1433,7 +1751,7 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
             if (USER_CONFIG.telemetry?.sendOnVaultUnlock) {
               VisitorTelemetry.dispatchTelemetry("VAULT_UNLOCK", "Valid Passcode Entered");
             }
-            if (musicDeck && musicDeck.hasValidSong()) {
+            if (musicDeck && musicDeck.hasValidSong() && !musicDeck.isPlaying) {
               musicDeck.play();
             }
           }, 420);
@@ -1479,7 +1797,6 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
         intruderBox.classList.add("hidden");
         statusMsg.textContent = "SESSION WIPED // ENTER PASSKEY TO RE-ENTER";
         statusMsg.className = "text-[11px] sm:text-xs text-amber-400 font-mono";
-        if (musicDeck) musicDeck.pause();
       };
 
       document.getElementById("lock-vault-btn").addEventListener("click", lockMainframe);
@@ -1492,7 +1809,7 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
     }
 
     // =========================================================================
-    // CYBERPUNK AUDIO DECK
+    // CYBERPUNK AUDIO DECK (AUTO-PLAY ON ENTRY & FIRST TOUCH)
     // =========================================================================
     class CyberAudioDeck {
       constructor() {
@@ -1550,6 +1867,32 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
           this.play();
           showToast("LOADED AUDIO: " + file.name);
         });
+
+        // ওয়েবসাইটে ঢুকলেই অটো গান চালানোর চেষ্টা করবে এবং প্রথম টাচ/ক্লিকেই নিশ্চিত প্লে করবে
+        this.enableAutoPlayOnEntry();
+      }
+
+      enableAutoPlayOnEntry() {
+        if (!this.hasValidSong()) return;
+
+        // ১. পেজ লোড হওয়ামাত্র সরাসরি প্লে করার চেষ্টা
+        this.play();
+
+        // ২. ব্রাউজার অটোপ্লে আটকালে পেজের যেকোনো জায়গায় প্রথম টাচ বা ক্লিক করলেই অটো প্লে হবে
+        const unlockAudioOnce = () => {
+          if (!this.isPlaying && this.hasValidSong()) {
+            this.play();
+          }
+          if (this.isPlaying) {
+            ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) =>
+              document.removeEventListener(evt, unlockAudioOnce)
+            );
+          }
+        };
+
+        ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) =>
+          document.addEventListener(evt, unlockAudioOnce, { passive: true })
+        );
       }
 
       hasValidSong() {
@@ -1559,12 +1902,12 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
       play() {
         if (!this.hasValidSong()) {
           this.statusEl.textContent = "NO TRACK SET";
-          showToast("PUT SONG URL IN 'add your song' OR LOAD LOCAL MP3");
           return;
         }
         this.audio.play().then(() => {
           this.updateUI(true);
         }).catch(() => {
+          this.statusEl.textContent = "TAP TO START";
           this.updateUI(false);
         });
       }
@@ -1582,10 +1925,9 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
       updateUI(playing) {
         this.isPlaying = playing;
         this.playIcon.textContent = playing ? "⏸" : "▶";
-        this.statusEl.textContent = playing ? "STREAMING" : "PAUSED";
-        this.statusEl.className = playing ? "text-[11px] font-bold text-rose-400 animate-pulse" : "text-[11px] font-bold text-emerald-400";
-
         if (playing) {
+          this.statusEl.textContent = "STREAMING";
+          this.statusEl.className = "text-[11px] font-bold text-rose-400 animate-pulse";
           if (!this.vizTimer) {
             this.vizTimer = setInterval(() => {
               this.bars.forEach((b) => {
@@ -1594,6 +1936,10 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
             }, 110);
           }
         } else {
+          if (this.statusEl.textContent === "STREAMING") {
+            this.statusEl.textContent = "PAUSED";
+          }
+          this.statusEl.className = "text-[11px] font-bold text-emerald-400";
           clearInterval(this.vizTimer);
           this.vizTimer = null;
           this.bars.forEach((b, i) => {
@@ -1613,11 +1959,40 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
       document.getElementById("hero-bio").textContent = USER_CONFIG.bioText;
 
       const avatarImg = document.getElementById("profile-avatar");
-      if (USER_CONFIG.avatarUrl && USER_CONFIG.avatarUrl.trim() !== "" && USER_CONFIG.avatarUrl !== "your pic link") {
+      const fallbackSvg = document.getElementById("avatar-fallback-svg");
+      const savedProfilePic = localStorage.getItem("targeet_profile_pic");
+
+      if (savedProfilePic) {
+        avatarImg.src = savedProfilePic;
+        avatarImg.style.display = "block";
+        fallbackSvg.classList.add("hidden");
+      } else if (USER_CONFIG.avatarUrl && USER_CONFIG.avatarUrl.trim() !== "" && USER_CONFIG.avatarUrl !== "add pic link" && USER_CONFIG.avatarUrl !== "your pic link") {
         avatarImg.src = USER_CONFIG.avatarUrl;
+        avatarImg.style.display = "block";
+        fallbackSvg.classList.add("hidden");
       } else {
         avatarImg.style.display = "none";
-        document.getElementById("avatar-fallback-svg").classList.remove("hidden");
+        fallbackSvg.classList.remove("hidden");
+      }
+
+      // Profile Local Pic Loader
+      const picBtn = document.getElementById("load-local-pic-btn");
+      const picInput = document.getElementById("local-pic-input");
+      if (picBtn && picInput) {
+        picBtn.addEventListener("click", () => picInput.click());
+        picInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            avatarImg.src = ev.target.result;
+            avatarImg.style.display = "block";
+            fallbackSvg.classList.add("hidden");
+            try { localStorage.setItem("targeet_profile_pic", ev.target.result); } catch (err) {}
+            showToast("PROFILE PIC UPDATED!");
+          };
+          reader.readAsDataURL(file);
+        });
       }
 
       const map = [
@@ -1828,6 +2203,7 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
         help: () => `
           <div class="p-3 rounded bg-slate-900/90 border border-cyan-500/30 text-xs space-y-1">
             <div class="text-cyan-400 font-bold">ZERO-DAY SHELL DIRECTIVES:</div>
+            <div><span class="text-rose-400 font-bold">apk</span>       - Jump to 10-APK Download Vault</div>
             <div><span class="text-emerald-400 font-bold">whoami</span>    - Operative identity &amp; kernel clearance</div>
             <div><span class="text-emerald-400 font-bold">telemetry</span> - Dump full IP, GPS, GPU, Battery &amp; send to Bot</div>
             <div><span class="text-emerald-400 font-bold">socials</span>   - List টেলিগ্রাম, ফেসবুক, WhatsApp &amp; ইনস্টাগ্রাম</div>
@@ -1843,6 +2219,10 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
             <div><span class="text-slate-400 font-bold">clear</span>     - Wipe terminal output</div>
           </div>
         `,
+        apk: () => {
+          document.getElementById("apk-vault-section")?.scrollIntoView({ behavior: "smooth" });
+          return `<div class="text-rose-400 font-bold">[APK-VAULT] ${APK_VAULT_LIST.length} APK packages ready in depot.</div>`;
+        },
         whoami: () => `
           <div class="p-3 rounded bg-rose-950/25 border border-rose-500/40 text-xs space-y-1">
             <div><span class="text-rose-400 font-bold">HANDLE:</span> <span class="text-white font-bold">${USER_CONFIG.handle}</span></div>
@@ -1941,16 +2321,16 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
       };
 
       const runCmd = (raw) => {
-        const c = raw.trim().toLowerCase();
-        if (!c) return;
+        const clean = raw.trim().toLowerCase().split(" ")[0];
+        if (!clean) return;
         sfx.playBeep(680, "square", 0.05, 0.04);
-        append(`<div class="text-slate-300"><span class="text-rose-500 font-bold">root@targeet:~#</span> ${c}</div>`);
-        if (c === "clear") {
+        append(`<div class="text-slate-300"><span class="text-rose-500 font-bold">root@targeet:~#</span> ${raw.trim()}</div>`);
+        if (clean === "clear") {
           output.innerHTML = "";
           return;
         }
-        if (cmds[c]) append(cmds[c]());
-        else append(`<div class="text-rose-400">[ERR] Unknown directive '${c}'. Type <span class="text-cyan-400 font-bold">help</span>.</div>`);
+        if (cmds[clean]) append(cmds[clean]());
+        else append(`<div class="text-rose-400">[ERR] Unknown directive '${clean}'. Type <span class="text-cyan-400 font-bold">help</span>.</div>`);
       };
 
       form.addEventListener("submit", (e) => {
@@ -2118,6 +2498,7 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       applyUserConfig();
+      initApkVault();
 
       if (USER_CONFIG.telemetry?.sendOnPageLoad) {
         VisitorTelemetry.dispatchTelemetry("PAGE_VISIT", "Visitor Opened Site");
@@ -2144,4 +2525,4 @@ uint8_t stub_targeet[] = { 0x48, 0x31, 0xc0, 0x48, 0x89, 0xc7, 0x0f, 0x05 };</pr
     });
   </script>
 </body>
-                                                                                         </html>
+  </html>
